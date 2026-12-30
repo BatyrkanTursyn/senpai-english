@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENPAI ENGLISH: MIDNIGHT EDITION</title>
+  <style>
+
+    /* ==========================================================================
+       MATURE DARK GRAPHITE & DEEP INDIGO DESIGN SYSTEM (PRIME V3)
+       Zero external dependencies, crisp hierarchy, high information density.
+       ========================================================================== */
+    :root {
+      --bg-canvas: #090d16;
+      --bg-surface: #0f1624;
+      --bg-elevated: #151e30;
+      --bg-input: #0a0f1a;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(99, 102, 241, 0.38);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+
+      --accent-indigo: #6366f1;
+      --accent-indigo-hover: #4f46e5;
+      --accent-indigo-soft: rgba(99, 102, 241, 0.15);
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.15);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.16);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.15);
+
+      --sidebar-width: 256px;
+      --radius-sm: 8px;
+      --radius-md: 11px;
+      --radius-lg: 15px;
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.38);
+      --shadow-glow: 0 0 0 1px rgba(99, 102, 241, 0.25), 0 12px 28px rgba(15, 23, 42, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.13), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.09), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(217, 119, 6, 0.05), transparent 45%);
+      color: var(--text-primary);
+      line-height: 1.52;
+      font-size: 14px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       LAYOUT SHELL: FIXED SIDEBAR (DESKTOP) + BOTTOM NAV (MOBILE)
+       ========================================================================== */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .brand-block {
+      padding: 4px 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .brand-edition {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a5b4fc;
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .rank-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .rank-current {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #c7d2fe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rank-metrics {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rank-metrics strong {
+      color: #5eead4;
+    }
+
+    .rank-metrics .streak-txt {
+      color: #fbbf24;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-teal));
+      transition: width 0.32s ease;
+    }
+
+    .progress-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: left;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--border-accent);
+      color: #e0e7ff;
+      font-weight: 700;
+    }
+
+    .nav-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      min-width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-code {
+      background: rgba(99, 102, 241, 0.28);
+      color: #c7d2fe;
+    }
+
+    .nav-meta-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      max-width: calc(100% - var(--sidebar-width));
+      padding: 22px 26px 56px;
+    }
+
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-around;
+      gap: 2px;
+    }
+
+    .bottom-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bottom-btn.active {
+      color: #c7d2fe;
+      background: var(--accent-indigo-soft);
+    }
+
+    /* ==========================================================================
+       SURFACES, HEADERS, BADGES, BUTTONS, FILTERS & FLASHCARDS
+       ========================================================================== */
+    .section-view {
+      display: none;
+      animation: viewFade 0.22s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .page-header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-top: 5px;
+    }
+
+    .page-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 24px 0 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .tag-indigo { background: var(--accent-indigo-soft); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.35); }
+    .tag-teal { background: var(--accent-teal-soft); color: #99f6e4; border-color: rgba(20, 184, 166, 0.35); }
+    .tag-amber { background: var(--accent-amber-soft); color: #fde68a; border-color: rgba(217, 119, 6, 0.35); }
+    .tag-rose { background: var(--accent-rose-soft); color: #fecdd3; border-color: rgba(225, 29, 72, 0.35); }
+    .tag-slate { background: rgba(148, 163, 184, 0.12); color: var(--text-secondary); border-color: rgba(148, 163, 184, 0.22); }
+
+    .grid-cols-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-cols-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .surface-card:hover {
+      border-color: rgba(148, 163, 184, 0.26);
+    }
+
+    .surface-card.is-learned {
+      border-color: rgba(20, 184, 166, 0.55);
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.08), var(--bg-surface));
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-full { width: 100%; }
+
+    .btn-primary-solid {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .btn-primary-solid:hover:not(:disabled) { background: var(--accent-indigo-hover); }
+
+    .btn-secondary-outline {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary-outline:hover:not(:disabled) {
+      border-color: var(--border-accent);
+      background: rgba(99, 102, 241, 0.11);
+    }
+
+    .btn-learned-state {
+      background: var(--accent-teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.5);
+      color: #99f6e4;
+    }
+
+    .btn-danger-outline {
+      background: var(--accent-rose-soft);
+      border: 1px solid rgba(225, 29, 72, 0.38);
+      color: #fecdd3;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) { background: rgba(225, 29, 72, 0.25); }
+
+    .btn-audio {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #99f6e4;
+      flex-shrink: 0;
+    }
+
+    .btn-audio:hover:not(:disabled) {
+      border-color: rgba(20, 184, 166, 0.5);
+      background: var(--accent-teal-soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .search-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      min-width: 245px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    /* ==========================================================================
+       MODULE BLOCKS: FORMULA BOXES, QUESTS, TENSES, WORDS, FLASHCARDS, SONGS
+       ========================================================================== */
+    .formula-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #e0e7ff;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .formula-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+
+    .formula-cell span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .quest-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quest-row:hover { border-color: var(--border-accent); }
+
+    .quest-row.done {
+      border-color: rgba(20, 184, 166, 0.45);
+      background: rgba(20, 184, 166, 0.06);
+    }
+
+    .quest-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--accent-indigo);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #042f2e;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quest-row.done .quest-box {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+    }
+
+    .quest-row.done .quest-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .word-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .word-en {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .word-pos {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    .word-ru {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #5eead4;
+      margin-top: 3px;
+    }
+
+    .word-ex {
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 0 auto 18px;
+    }
+
+    .flashcard-face {
+      background: linear-gradient(160deg, var(--bg-elevated), var(--bg-surface));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-glow);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .flashcard-answer-panel {
+      background: var(--bg-input);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: var(--bg-elevated);
+      color: #c7d2fe;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quiz-choice {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      border-color: var(--border-accent);
+      background: var(--accent-indigo-soft);
+    }
+
+    .quiz-choice.correct {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+      color: #99f6e4;
+    }
+
+    .quiz-choice.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: #fecdd3;
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .feedback-box.visible { display: block; }
+
+    .feedback-box.ok {
+      background: var(--accent-teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #99f6e4;
+    }
+
+    .feedback-box.err {
+      background: var(--accent-rose-soft);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #fecdd3;
+    }
+
+    .lyric-line {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lyric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lyric-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .lyric-ru {
+      font-size: 13px;
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    .lyric-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 6px;
+      margin-top: 2px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(3, 6, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 135px;
+      margin-top: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      resize: vertical;
+      outline: none;
+    }
+
+    .backup-textarea:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    @media (max-width: 920px) {
+      .sidebar { display: none; }
+      .main-content {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 14px 14px 88px;
+      }
+      .mobile-header { display: flex; }
+      .bottom-nav { display: flex; }
+      .toast-banner {
+        bottom: 76px;
+        left: 14px;
+        right: 14px;
+        text-align: center;
+      }
+      .formula-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+
+/* ===== MIDNIGHT PLUM — sticker-style redesign layer ===== */
+:root{--bg-canvas:#150e29;--bg-surface:#1d1438;--bg-elevated:#281c4d;--bg-input:#120b24;
+--border-subtle:#3d2e73;--border-accent:#ffd23f;--text-primary:#fff7e8;--text-secondary:#e4d9f7;--text-muted:#a99bd0;
+--accent-indigo:#ff6b5b;--accent-indigo-hover:#ff8678;--accent-indigo-soft:rgba(255,107,91,.18);
+--accent-teal:#5df2c4;--accent-teal-soft:rgba(93,242,196,.16);--accent-amber:#ffd23f;--accent-amber-soft:rgba(255,210,63,.18);
+--radius-sm:4px;--radius-md:6px;--radius-lg:10px;--sidebar-width:272px;
+--shadow-card:5px 5px 0 #0b0618;--shadow-glow:5px 5px 0 #ffd23f}
+body{background-image:radial-gradient(#2a1f52 1.2px,transparent 1.2px);background-size:22px 22px;font-size:15px;
+font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+h1,h2,.card-title,.brand-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.page-header h1{font-size:clamp(26px,4vw,40px);font-style:italic;line-height:1.1}
+.sidebar{background:#0f0922;border-right:3px solid #ffd23f}
+.brand-title{font-size:18px;font-style:italic;color:#ffd23f}
+.nav-item{border:2px solid transparent;border-radius:6px}
+.nav-item:hover{background:#281c4d}
+.nav-item.active{background:#ffd23f;color:#150e29;border-color:#ffd23f;box-shadow:3px 3px 0 #ff6b5b}
+.nav-item.active .nav-code,.nav-item.active .nav-meta-pill{background:#150e29;color:#ffd23f}
+.rank-panel{border:2px solid #5df2c4;box-shadow:4px 4px 0 #0b0618;background:#1d1438}
+.progress-fill{background:repeating-linear-gradient(45deg,#ff6b5b 0 8px,#ffd23f 8px 16px)}
+.progress-bar{height:10px;border:2px solid #0b0618;border-radius:2px}
+.btn-action,.filter-chip,.quiz-choice,.btn-audio{border:2px solid #fff7e8;border-radius:6px;font-weight:700;transition:transform .12s,box-shadow .12s}
+.btn-action:hover,.filter-chip:hover,.quiz-choice:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #ffd23f}
+.btn-primary-solid{background:#ff6b5b;border-color:#0b0618;color:#150e29;box-shadow:4px 4px 0 #0b0618}
+.filter-chip.active{background:#5df2c4;color:#150e29;border-color:#0b0618;box-shadow:3px 3px 0 #0b0618}
+.tag{border-radius:2px;border:2px solid currentColor;font-weight:800}
+.section-view.active{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.section-view.active{animation:none}}
+:focus-visible{outline:3px solid #5df2c4;outline-offset:2px}
+.bottom-nav{background:#0f0922;border-top:3px solid #ffd23f}
+.bottom-nav .bottom-btn{font-size:10px;min-width:0}
+/* new section */
+.hk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:16px}
+.hk-card{background:var(--bg-surface);border:2px solid #fff7e8;border-radius:8px;padding:16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:8px}
+.hk-card.done{border-color:#5df2c4;background:#10302f}
+.hk-card h3{font-family:Georgia,serif;font-size:19px;color:#ffd23f}
+.hk-card p{color:var(--text-secondary);line-height:1.55}
+.hk-cat{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 8px;background:#ff6b5b;color:#150e29;border-radius:2px}
+.hk-ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.hk-ph em{color:var(--text-muted);display:block;margin-top:3px}
+
+.srs-row{justify-content:center;margin:12px 0}.srs-row button{min-width:130px}
+.start-big{width:100%;padding:18px;font-size:18px;margin-bottom:18px}
+#section-dashboard .page-header p{display:none}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 28px}
+.node{width:72px;height:66px;border-radius:50%;background:var(--bg-elevated);box-shadow:0 7px 0 #05070d;font-size:20px;font-weight:800}
+.node.done{background:#14b8a6;color:#04201c}
+.node.now{background:var(--accent-indigo);outline:4px solid #a5b4fc;outline-offset:4px}
+.lesson{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg-canvas);display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 16px}
+.lesson[hidden]{display:none}
+.lesson .top{display:flex;align-items:center;gap:14px;width:100%;max-width:560px}
+.lesson progress{flex:1;height:14px;accent-color:#14b8a6}
+.hearts{color:#fb7185;font-weight:800}
+.lesson h2{font-size:30px;text-align:center}
+.options{display:grid;gap:12px;width:100%;max-width:560px}
+.option{padding:16px;border:2px solid var(--border-subtle);border-radius:14px;box-shadow:0 4px 0 #05070d;font-size:16px}
+.option:hover{border-color:var(--accent-indigo)}
+.note{font-weight:800;min-height:1.5em}.good{color:#5eead4}.bad{color:#fb7185}
+#arena-box{max-width:560px;margin:0 auto;text-align:center;align-items:center;min-height:340px;justify-content:center}
+#arena-box h2{font-size:36px}.arena-ru{font-size:22px}.arena-row{display:flex;gap:12px;width:100%}.arena-row .option{flex:1}
+#arena-box.good-flash{border-color:#14b8a6}#arena-box.bad-flash{border-color:#fb7185}
+
+</style>
+
+
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Navigation Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Основная навигация">
+      <div class="brand-block">
+        <div class="brand-row">
+          <div class="brand-title">SENPAI ENGLISH</div>
+          <span class="tag tag-teal" style="font-size:9px; padding:2px 6px;">v1.0</span>
+        </div>
+        <div class="brand-edition">Учебный проект</div>
+      </div>
+
+      <div class="rank-panel">
+        <div class="rank-current">
+          <span id="sb-rank">Genin (A2)</span>
+          <span class="tag tag-indigo" id="sb-stage">STAGE 1</span>
+        </div>
+        <div class="rank-metrics">
+          <span>XP: <strong id="sb-xp">0</strong></span>
+          <span>Streak: <strong class="streak-txt" id="sb-streak">1d</strong></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="sb-xp-bar"></div>
+        </div>
+        <div class="progress-caption" id="sb-xp-caption">0 / 150 XP to Chunin (B1)</div>
+      </div>
+
+      <nav class="nav-group">
+        <button class="nav-item active" data-section="dashboard" type="button">
+          <span class="nav-item-left"><span class="nav-code">01</span><span>Дашборд и квесты</span></span>
+          <span class="nav-meta-pill" id="nav-badge-quests">0/4</span>
+        </button>
+        <button class="nav-item" data-section="words5000" type="button">
+          <span class="nav-item-left"><span class="nav-code">02</span><span>Словарь</span></span>
+          <span class="nav-meta-pill" id="nav-badge-words">0</span>
+        </button>
+        <button class="nav-item" data-section="tenses12" type="button">
+          <span class="nav-item-left"><span class="nav-code">03</span><span>12 времён и грамматика</span></span>
+          <span class="nav-meta-pill">12+Drill</span>
+        </button>
+        
+        <button class="nav-item" data-section="arena" type="button">
+          <span class="nav-item-left"><span class="nav-code">04</span><span>Арена</span></span>
+          
+        </button>
+        <button class="nav-item" data-section="hacks" type="button">
+          <span class="nav-item-left"><span class="nav-code">05</span><span>Лайфхаки и фразы</span></span>
+          <span class="nav-meta-pill" id="nav-badge-hacks">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn-action btn-secondary-outline btn-full" id="sb-backup-trigger" type="button">
+          Сохранить / Загрузить JSON
+        </button>
+        <button class="btn-action btn-danger-outline btn-full" id="sb-reset-trigger" type="button">
+          Сбросить прогресс
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Compact Mobile Top Bar -->
+      <div class="mobile-header">
+        <div>
+          <div class="brand-title" style="font-size:12px;">SENPAI ENGLISH: v1.0</div>
+          <div id="mob-status" style="font-size:11px; color:#5eead4; font-weight:700;">Genin (A2) • 0 XP</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-action btn-secondary-outline" id="mob-backup-trigger" type="button" style="padding:6px 9px; font-size:11px;">
+            JSON
+          </button>
+          <button class="btn-action btn-danger-outline" id="mob-reset-trigger" type="button" style="padding:6px 9px; font-size:11px;">
+            Сброс
+          </button>
+        </div>
+      </div>
+
+      <!-- 1) DASHBOARD & DAILY 35-MINUTE QUESTS -->
+      <section id="section-dashboard" class="section-view active">
+        <div class="page-header">
+          <div>
+            <span class="tag tag-indigo">Уровень A2–B2</span>
+            <h1>Тренажёр английского языка</h1>
+            
+          </div>
+          <div class="header-actions">
+            <span class="tag tag-teal" id="hero-rank-badge" style="padding:7px 12px; font-size:11px;">Genin (A2)</span>
+            <button class="btn-action btn-primary-solid" id="dash-quick-drill-btn" type="button">Быстрый грам-дрилл →</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-label">Словарь</div>
+            <div class="kpi-value" id="kpi-words-count">0</div>
+            <div class="kpi-sub">отмечено как выученные</div>
+          </div>
+          
+          
+          <div class="kpi-box">
+            <div class="kpi-label">Хоткеи навигации</div>
+            <div class="kpi-value" style="font-size:15px;">1–5 • Space</div>
+            <div class="kpi-sub">разделы и озвучка карточки</div>
+          </div>
+        </div>
+
+        <div class="grid-cols-3">
+          <div class="surface-card">
+            <div>
+              <span class="tag tag-slate">Genin (A2) → Chunin (B1)</span>
+              <h3 class="card-title" style="margin-top:8px;">Уверенная база и связность</h3>
+              <p class="card-sub" style="margin-top:6px;">Убираем путаницу между Past Simple и Present Perfect, учим базовые слова и тренируем их в уроках в уме.</p>
+            </div>
+            <div class="formula-box">Target: clear accuracy in everyday speech</div>
+          </div>
+
+          <div class="surface-card">
+            <div>
+              <span class="tag tag-teal">Chunin (B1) → Jonin (B2)</span>
+              <h3 class="card-title" style="margin-top:8px;">Гибкость, нюансы и беглость</h3>
+              <p class="card-sub" style="margin-top:6px;">Осваиваем Continuous/Perfect аспекты, условные наклонения, пассивный залог и живую лексику из повседневной речи.</p>
+            </div>
+            <div class="formula-box">Target: natural phrasing &amp; nuance control</div>
+          </div>
+
+          <div class="surface-card">
+            <div>
+              <span class="tag tag-amber">Jonin (B2) → Hokage (C1)</span>
+              <h3 class="card-title" style="margin-top:8px;">Точность и высокий стиль</h3>
+              <p class="card-sub" style="margin-top:6px;">Подключаем лексику уровня C1, инверсию, расщеплённые предложения и точный подбор слов под регистр речи.</p>
+            </div>
+            <div class="formula-box">Target: precision, register &amp; command</div>
+          </div>
+        </div>
+
+        <div class="group-heading">
+          <span>Ежедневный план занятий (35 минут)</span>
+          <span class="tag tag-amber" id="daily-counter">0 / 4 выполнено</span>
+        </div>
+
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="muted-note">Отмечай выполненные блоки за день — каждый закрытый квест даёт +25 XP.</span>
+            <button class="btn-action btn-secondary-outline" id="daily-reset-btn" type="button">Обновить день</button>
+          </div>
+          <div id="daily-quests-container" class="grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- 2) WORDS + FLASHCARD TRAINER -->
+      <section id="section-words5000" class="section-view">
+        <div class="page-header">
+          <div>
+            <span class="tag tag-teal">Словарь</span>
+            <h1>База английских слов и флэш-карточки</h1>
+            <p>Словарь для уровней A2–C1. Переключайся между сеткой каталога и режимом карточек с озвучкой.</p>
+          </div>
+          <div class="header-actions">
+            <button class="filter-chip active" id="words-mode-grid-btn" type="button">Каталог карточек</button>
+            <button class="filter-chip" id="words-mode-flash-btn" type="button">Флэш-тренажёр</button>
+            <span class="tag tag-indigo" id="words-learned-summary" style="padding:7px 12px; font-size:11px;">Выучено: 0</span>
+          </div>
+        </div>
+
+        <div id="words-catalog-panel">
+          <div class="filter-bar">
+            <div class="chip-group" id="words-level-filters">
+              <button class="filter-chip active" data-wfilter="all" type="button">All</button>
+              <button class="filter-chip" data-wfilter="A2-B1" type="button">A2–B1</button>
+              <button class="filter-chip" data-wfilter="B2" type="button">B2</button>
+              <button class="filter-chip" data-wfilter="C1" type="button">C1</button>
+              
+              <button class="filter-chip" data-wfilter="learned" type="button">Learned</button>
+            </div>
+            <input id="words-search-input" class="search-input" type="search" placeholder="Поиск слова, перевода или примера..." aria-label="Поиск по словам" />
+          </div>
+
+          <div id="words-list-grid" class="grid-cols-3"></div>
+
+          <div class="pagination-bar">
+            <div class="muted-note" id="words-page-info">Показано 1–24 </div>
+            <div class="chip-group">
+              <button class="btn-action btn-secondary-outline" id="words-prev-btn" type="button">← Назад</button>
+              <button class="btn-action btn-secondary-outline" id="words-next-btn" type="button">Вперёд →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="words-flashcard-panel" style="display:none;">
+          <div class="flashcard-stage">
+            <div class="surface-card" style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span class="muted-note">Карточка <strong id="fc-counter" style="color:var(--text-primary);">1 / 1</strong> из текущей выборки</span>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn-action btn-secondary-outline" id="fc-shuffle-btn" type="button" style="padding:6px 10px;">Перемешать</button>
+                  <button class="btn-action btn-secondary-outline" id="fc-prev-btn" type="button" style="padding:6px 10px;">← Пред.</button>
+                  <button class="btn-action btn-secondary-outline" id="fc-next-btn" type="button" style="padding:6px 10px;">След. →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-face">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="tag tag-indigo" id="fc-level-tag">B2 • #1</span>
+                    <span class="tag tag-teal" id="fc-status-tag" style="display:none;">Learned</span>
+                  </div>
+                  <button class="btn-audio" id="fc-audio-btn" type="button">Listen (Space)</button>
+                </div>
+
+                <div class="word-en" id="fc-word" style="font-size:24px; margin-top:14px;">accomplish</div>
+                <div class="word-pos" id="fc-pos" style="margin-top:2px;">v.</div>
+
+                <div id="fc-back-area" class="flashcard-answer-panel" style="display:none;">
+                  <div class="word-ru" id="fc-ru" style="font-size:15px;">достигать, выполнять</div>
+                  <div class="word-ex" id="fc-ex" style="font-size:13px; margin-top:8px;">“She accomplished every goal...”</div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                <button class="btn-action btn-primary-solid" id="fc-reveal-btn" type="button">Показать перевод и пример</button>
+                <button class="btn-action btn-learned-state" id="fc-mark-learned-btn" type="button">Отметить выученным (+10 XP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) COMPLETE 12 TENSES GUIDE + COMPARISON + B2-C1 STRUCTURES + GRAMMAR DRILL -->
+      <section id="section-tenses12" class="section-view">
+        <div class="page-header">
+          <div>
+            <span class="tag tag-indigo">Grammar Reference • All 12 Tenses</span>
+            <h1>Полный разбор всех 12 времён и грамматический тренажёр</h1>
+            <p>Для каждого времени приведены формулы (+ / − / ?), логика выбора, слова-маркеры, частая ошибка и два примера с озвучкой, а также сравнение парных времён, конструкции B2–C1 и интерактивный тренажёр.</p>
+          </div>
+        </div>
+
+        <div id="tenses-12-grid" class="grid-cols-2"></div>
+
+        <div class="group-heading">
+          <span>Сравнение парных времён (главные точки путаницы)</span>
+        </div>
+        <div id="tense-comparison-container" class="compare-table-wrap"></div>
+
+        <div class="group-heading">
+          <span>Продвинутые конструкции уровня B2–C1</span>
+        </div>
+        <div id="advanced-structures-grid" class="grid-cols-2"></div>
+
+        <div class="group-heading" id="grammar-drill-anchor">
+          <span>Grammar Drill — проверка выбора формы (+10 XP)</span>
+          <span class="tag tag-teal" id="gd-score-badge">Верно: 0 / 0</span>
+        </div>
+        <div id="grammar-drill-container"></div>
+      </section>
+      <section id="section-arena" class="section-view"><div class="surface-card" id="arena-box"></div></section>
+
+      <section id="section-hacks" class="section-view">
+        <div class="page-header"><div>
+          <span class="tag tag-amber">Hacks &amp; Phrases</span>
+          <h1>Лайфхаки и живые фразы</h1>
+          <p>Приёмы, которые реально ускоряют английский, плюс фразовые глаголы и идиомы, которые носители говорят каждый день. Отмечайте выполненное: +15 XP за лайфхак.</p>
+        </div><div class="tag tag-teal" id="hk-summary" style="padding:7px 12px;font-size:11px;">Сделано: 0</div></div>
+        <div class="filter-bar"><div class="chip-group" id="hk-chips"></div></div>
+        <div class="hk-grid" id="hk-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Мобильная навигация">
+    <button class="bottom-btn active" data-section="dashboard" type="button"><span>01</span><span>Путь</span></button>
+    <button class="bottom-btn" data-section="words5000" type="button"><span>02</span><span>Словарь</span></button>
+    <button class="bottom-btn" data-section="tenses12" type="button"><span>03</span><span>12 времён</span></button>
+    
+    <button class="bottom-btn" data-section="arena" type="button"><span>04</span><span>Арена</span></button>
+    <button class="bottom-btn" data-section="hacks" type="button"><span>05</span><span>Хаки</span></button>
+  </nav>
+
+  <!-- Toast Status Notification -->
+  <div id="toast-notification" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- JSON Backup / Restore Modal -->
+  <div id="backup-dialog" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-dialog">
+      <h3 id="backup-modal-title" class="card-title">Экспорт и импорт прогресса (JSON)</h3>
+      <p class="card-sub" style="margin-top:5px;">Скопируй JSON для резервной копии или вставь сохранённый снапшот и нажми «Загрузить».</p>
+      <textarea id="backup-json-area" class="backup-textarea" spellcheck="false" aria-label="JSON снапшот прогресса"></textarea>
+      <div id="backup-modal-feedback" class="feedback-box" style="margin-top:8px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+        <button class="btn-action btn-secondary-outline" id="copy-backup-btn" type="button">Скопировать</button>
+        <button class="btn-action btn-primary-solid" id="import-backup-btn" type="button">Загрузить JSON</button>
+        <button class="btn-action btn-secondary-outline" id="close-backup-btn" type="button" style="margin-left:auto;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-dialog" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-dialog">
+      <h3 id="reset-modal-title" class="card-title">Сбросить весь прогресс?</h3>
+      <p class="card-sub" style="margin-top:6px;">Будут обнулены XP, серия дней, выполненные квесты, пройденные треки и отметки выученных слов в локальном хранилище браузера.</p>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button class="btn-action btn-secondary-outline btn-full" id="cancel-reset-btn" type="button">Отмена</button>
+        <button class="btn-action btn-danger-outline btn-full" id="confirm-reset-btn" type="button">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Дополнительные слова: [слово, часть речи, уровень, перевод, пример]
+const EXTRA_WORDS = [
+  ['achieve', 'v.', 'B1', 'достигать', ''],
+  ['advantage', 'n.', 'B1', 'преимущество', ''],
+  ['afford', 'v.', 'B1', 'позволить себе', ''],
+  ['apply', 'v.', 'B1', 'подавать заявку, применять', ''],
+  ['approach', 'n.', 'B1', 'подход', ''],
+  ['available', 'adj.', 'B1', 'доступный', ''],
+  ['avoid', 'v.', 'B1', 'избегать', ''],
+  ['behavior', 'n.', 'B1', 'поведение', ''],
+  ['benefit', 'n.', 'B1', 'польза', ''],
+  ['borrow', 'v.', 'B1', 'брать взаймы', ''],
+  ['challenge', 'n.', 'B1', 'вызов, трудность', ''],
+  ['choice', 'n.', 'B1', 'выбор', ''],
+  ['compare', 'v.', 'B1', 'сравнивать', ''],
+  ['complain', 'v.', 'B1', 'жаловаться', ''],
+  ['confident', 'adj.', 'B1', 'уверенный', ''],
+  ['consider', 'v.', 'B1', 'обдумывать', ''],
+  ['create', 'v.', 'B1', 'создавать', ''],
+  ['decision', 'n.', 'B1', 'решение', ''],
+  ['decrease', 'v.', 'B1', 'уменьшать', ''],
+  ['deliver', 'v.', 'B1', 'доставлять', ''],
+  ['depend', 'v.', 'B1', 'зависеть', ''],
+  ['describe', 'v.', 'B1', 'описывать', ''],
+  ['develop', 'v.', 'B1', 'разрабатывать, развивать', ''],
+  ['environment', 'n.', 'B1', 'окружающая среда', ''],
+  ['equipment', 'n.', 'B1', 'оборудование', ''],
+  ['experience', 'n.', 'B1', 'опыт', ''],
+  ['explain', 'v.', 'B1', 'объяснять', ''],
+  ['familiar', 'adj.', 'B1', 'знакомый', ''],
+  ['goal', 'n.', 'B1', 'цель', ''],
+  ['improve', 'v.', 'B1', 'улучшать', ''],
+  ['include', 'v.', 'B1', 'включать', ''],
+  ['increase', 'v.', 'B1', 'увеличивать', ''],
+  ['knowledge', 'n.', 'B1', 'знание', ''],
+  ['manage', 'v.', 'B1', 'управлять, справляться', ''],
+  ['mention', 'v.', 'B1', 'упоминать', ''],
+  ['necessary', 'adj.', 'B1', 'необходимый', ''],
+  ['opportunity', 'n.', 'B1', 'возможность', ''],
+  ['patient', 'adj.', 'B1', 'терпеливый', ''],
+  ['prefer', 'v.', 'B1', 'предпочитать', ''],
+  ['prevent', 'v.', 'B1', 'предотвращать', ''],
+  ['provide', 'v.', 'B1', 'предоставлять', ''],
+  ['purpose', 'n.', 'B1', 'назначение, цель', ''],
+  ['receive', 'v.', 'B1', 'получать', ''],
+  ['recommend', 'v.', 'B1', 'советовать', ''],
+  ['reduce', 'v.', 'B1', 'сокращать', ''],
+  ['refuse', 'v.', 'B1', 'отказываться', ''],
+  ['reliable', 'adj.', 'B1', 'надёжный', ''],
+  ['require', 'v.', 'B1', 'требовать', ''],
+  ['research', 'n.', 'B1', 'исследование', ''],
+  ['skill', 'n.', 'B1', 'навык', ''],
+  ['solve', 'v.', 'B1', 'решать', ''],
+  ['suggest', 'v.', 'B1', 'предлагать', ''],
+  ['support', 'v.', 'B1', 'поддерживать', ''],
+  ['though', 'conj.', 'B1', 'хотя', ''],
+  ['valuable', 'adj.', 'B1', 'ценный', ''],
+  ['whether', 'conj.', 'B1', 'ли', ''],
+];
+
+</script>
+<script>
+
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'senpai_prime_edition_state_v3';
+      const PAGE_SIZE = 24;
+
+      const RANKS = [
+        { stage: 'STAGE 1', name: 'Genin (A2)', minXp: 0, nextXp: 150 },
+        { stage: 'STAGE 2', name: 'Chunin (B1)', minXp: 150, nextXp: 350 },
+        { stage: 'STAGE 3', name: 'Jonin (B2)', minXp: 350, nextXp: 650 },
+        { stage: 'STAGE 4', name: 'Hokage (C1)', minXp: 650, nextXp: 1000 }
+      ];
+
+      const DAILY_QUESTS = [
+        {
+          id: 'q-lexicon',
+          duration: '12 мин',
+          title: 'Проработать блок из словаря',
+          desc: 'Прослушать произношение, прочитать пример и отметить 5 новых слов как выученные.'
+        },
+        {
+          id: 'q-tenses',
+          duration: '8 мин',
+          title: 'Разобрать 2 времени и пройти Grammar Drill',
+          desc: 'Сверить формулы (+ / − / ?), временные маркеры и проверить выбор формы на практике.'
+        },
+        
+        
+      ];
+
+      /* ======================================================================
+         12 TENSES: COMPLETE STRUCTURED REFERENCE
+         ====================================================================== */
+      const TWELVE_TENSES = [
+        {
+          id: 'pres-simple',
+          group: 'Present',
+          name: 'Present Simple',
+          pos: 'Настоящее простое',
+          aff: 'S + V1 / V1+s',
+          neg: "S + don't / doesn't + V1",
+          qst: 'Do / Does + S + V1?',
+          usage: 'Регулярные привычки, расписания, повторяющиеся действия и общие факты/закономерности.',
+          markers: 'every day, usually, often, always, sometimes, on Mondays',
+          pitfall: 'Не забывать окончание -s/-es у глагола в 3-м лице ед. числа (he/she/it) и возвращать базовую форму глагола после doesn’t/does.',
+          ex1: 'She reviews ten new vocabulary items every morning before work.',
+          ex2: 'The train leaves platform four at 07:45 sharp.'
+        },
+        {
+          id: 'pres-cont',
+          group: 'Present',
+          name: 'Present Continuous',
+          pos: 'Настоящее длительное',
+          aff: 'S + am/is/are + V-ing',
+          neg: "S + am not / isn't / aren't + V-ing",
+          qst: 'Am / Is / Are + S + V-ing?',
+          usage: 'Действие, происходящее прямо в момент речи, временная ситуация вокруг настоящего момента или запланированная договорённость.',
+          markers: 'now, right now, at the moment, currently, these days, tonight',
+          pitfall: 'Глаголы состояния (know, believe, want, belong, seem) обычно не используются в Continuous в прямом значении состояния.',
+          ex1: 'They are testing the new search index right now.',
+          ex2: 'I am staying with a colleague in Berlin for two weeks.'
+        },
+        {
+          id: 'pres-perf',
+          group: 'Present',
+          name: 'Present Perfect',
+          pos: 'Настоящее совершённое',
+          aff: 'S + have/has + V3',
+          neg: "S + haven't / hasn't + V3",
+          qst: 'Have / Has + S + V3?',
+          usage: 'Прошлое действие с видимым результатом в настоящем, жизненный опыт до текущего момента или период, который ещё не закончился.',
+          markers: 'already, just, yet, ever, never, since, for, so far, recently',
+          pitfall: 'Не смешивать с Past Simple при наличии точного завершённого времени в прошлом (yesterday, last year, in 2021).',
+          ex1: 'We have already finished the grammar audit for this module.',
+          ex2: 'He has lived in London since 2021.'
+        },
+        {
+          id: 'pres-perf-cont',
+          group: 'Present',
+          name: 'Present Perfect Continuous',
+          pos: 'Настоящее совершённо-длительное',
+          aff: 'S + have/has + been + V-ing',
+          neg: "S + haven't / hasn't + been + V-ing",
+          qst: 'Have / Has + S + been + V-ing?',
+          usage: 'Подчёркивает длительность процесса, начавшегося в прошлом и продолжающегося до сих пор, либо недавний процесс, объясняющий текущий результат.',
+          markers: 'for three hours, since morning, all day, how long, lately',
+          pitfall: 'Если важен сам факт завершённого результата и количество ("прочитал 3 главы"), выбирают Present Perfect, а не Perfect Continuous.',
+          ex1: 'I have been preparing this presentation since eight o’clock.',
+          ex2: 'Your eyes are red — have you been working on the screen all afternoon?'
+        },
+        {
+          id: 'past-simple',
+          group: 'Past',
+          name: 'Past Simple',
+          pos: 'Прошедшее простое',
+          aff: 'S + V2 / V-ed',
+          neg: "S + didn't + V1",
+          qst: 'Did + S + V1?',
+          usage: 'Завершённое действие в прошлом, оторванное от настоящего, последовательность событий в рассказе или прошлый факт.',
+          markers: 'yesterday, last night, two days ago, in 2019, when I was young',
+          pitfall: 'После вспомогательного did / didn’t глагол всегда стоит в начальной форме (V1): Did she go?, не Did she went?.',
+          ex1: 'They signed the contract last Thursday after a long negotiation.',
+          ex2: 'He opened the file, checked the figures, and sent the reply.'
+        },
+        {
+          id: 'past-cont',
+          group: 'Past',
+          name: 'Past Continuous',
+          pos: 'Прошедшее длительное',
+          aff: 'S + was/were + V-ing',
+          neg: "S + wasn't / weren't + V-ing",
+          qst: 'Was / Were + S + V-ing?',
+          usage: 'Процесс, который шёл в конкретный момент или отрезок времени в прошлом; фоновое действие, которое прервало другое событие.',
+          markers: 'at 6 pm yesterday, while, when, all evening, from 2 to 4',
+          pitfall: 'Два параллельных длительных процесса в прошлом чаще связывают через while (While I was reading, she was taking notes).',
+          ex1: 'At midnight, the team was still deploying the update.',
+          ex2: 'The power went out while we were recording the interview.'
+        },
+        {
+          id: 'past-perf',
+          group: 'Past',
+          name: 'Past Perfect',
+          pos: 'Прошедшее совершённое',
+          aff: 'S + had + V3',
+          neg: "S + hadn't + V3",
+          qst: 'Had + S + V3?',
+          usage: '«Предпрошедшее» время: действие, которое произошло раньше другого момента или события в прошлом.',
+          markers: 'by the time, before, after, already, just, until then',
+          pitfall: 'Не ставить Past Perfect в каждом предложении подряд: если события идут в хронологическом порядке, достаточно Past Simple.',
+          ex1: 'By the time we reached the station, the train had already departed.',
+          ex2: 'She realized she had left her passport in the desk drawer.'
+        },
+        {
+          id: 'past-perf-cont',
+          group: 'Past',
+          name: 'Past Perfect Continuous',
+          pos: 'Прошедшее совершённо-длительное',
+          aff: 'S + had + been + V-ing',
+          neg: "S + hadn't + been + V-ing",
+          qst: 'Had + S + been + V-ing?',
+          usage: 'Длительный процесс в прошлом, который продолжался вплоть до определённого момента или события в прошлом.',
+          markers: 'for two years before, since morning until, all night before',
+          pitfall: 'Использовать только при наличии точки отсчёта в прошлом, а не для действий, тянущихся к настоящему моменту.',
+          ex1: 'He had been waiting for forty minutes when the call finally came through.',
+          ex2: 'The ground was wet because it had been raining heavily overnight.'
+        },
+        {
+          id: 'fut-simple',
+          group: 'Future',
+          name: 'Future Simple',
+          pos: 'Будущее простое',
+          aff: "S + will + V1",
+          neg: "S + won't + V1",
+          qst: 'Will + S + V1?',
+          usage: 'Спонтанное решение в момент речи, обещание, прогноз на основе мнения или предложение помощи.',
+          markers: 'tomorrow, next week, soon, I think, probably, maybe',
+          pitfall: 'В придаточных времени и условия после if, when, before, as soon as будущее время обычно не ставится (используется Present Simple).',
+          ex1: 'I will answer your message as soon as I finish this call.',
+          ex2: 'She probably won’t attend the afternoon session.'
+        },
+        {
+          id: 'fut-cont',
+          group: 'Future',
+          name: 'Future Continuous',
+          pos: 'Будущее длительное',
+          aff: 'S + will be + V-ing',
+          neg: "S + won't be + V-ing",
+          qst: 'Will + S + be + V-ing?',
+          usage: 'Действие, которое будет находиться в процессе в конкретный момент в будущем, либо естественный ход событий без особого намерения.',
+          markers: 'this time tomorrow, at 10 am next Monday, all evening tomorrow',
+          pitfall: 'Не путать с be going to + V1, когда акцент сделан на заранее принятом решении или намерении.',
+          ex1: 'This time next week, I will be flying to Tokyo.',
+          ex2: 'Will you be using the projector during the morning briefing?'
+        },
+        {
+          id: 'fut-perf',
+          group: 'Future',
+          name: 'Future Perfect',
+          pos: 'Будущее совершённое',
+          aff: 'S + will have + V3',
+          neg: "S + won't have + V3",
+          qst: 'Will + S + have + V3?',
+          usage: 'Действие, которое завершится до определённого момента или срока в будущем.',
+          markers: 'by tomorrow, by Friday, by the end of the month, by 2028',
+          pitfall: 'Ключевой маркер — предлог by («к такому-то моменту»), а не просто tomorrow.',
+          ex1: 'By Friday evening, we will have analyzed all three datasets.',
+          ex2: 'They will have completed the migration before the quarter ends.'
+        },
+        {
+          id: 'fut-perf-cont',
+          group: 'Future',
+          name: 'Future Perfect Continuous',
+          pos: 'Будущее совершённо-длительное',
+          aff: 'S + will have + been + V-ing',
+          neg: "S + won't have + been + V-ing",
+          qst: 'Will + S + have + been + V-ing?',
+          usage: 'Указывает на длительность процесса, который к определённому моменту в будущем будет идти уже некоторое время.',
+          markers: 'by next month ... for five years, by 6 pm ... for hours',
+          pitfall: 'Требует одновременного указания будущего рубежа (by...) и продолжительности (for...).',
+          ex1: 'By December, I will have been leading this team for three years.',
+          ex2: 'By noon, they will have been negotiating for six hours straight.'
+        }
+      ];
+
+      const TENSE_COMPARISONS = [
+        {
+          pair: 'Past Simple vs Present Perfect',
+          focus: 'Связь с прошлым моментом vs актуальность сейчас',
+          rule: 'Past Simple берём для закрытого прошлого (yesterday, in 2020), Present Perfect — для результата/опыта к текущему моменту.',
+          example: 'I sent the deck yesterday. / I have just sent the deck.'
+        },
+        {
+          pair: 'Present Continuous vs be going to',
+          focus: 'Договорённость vs намерение / очевидный признак',
+          rule: 'Present Continuous чаще указывает на согласованную встречу/план с другим человеком; be going to — на личное намерение или прогноз по фактам.',
+          example: 'We are meeting at 4 pm. / I am going to revise the intro.'
+        },
+        {
+          pair: 'Past Continuous vs Past Perfect',
+          focus: 'Фоновый процесс в прошлом vs событие «раньше другого»',
+          rule: 'Past Continuous описывает длительный фон в прошлом, Past Perfect — действие, завершённое до другого прошлого ориентира.',
+          example: 'She was reading when he arrived. / She had left before he arrived.'
+        }
+      ];
+
+      const ADVANCED_STRUCTURES = [
+        {
+          level: 'B2',
+          title: 'Mixed Conditionals (Смешанные условные)',
+          formula: 'If + had + V3 (прошлая причина), S + would + V1 (текущий результат)',
+          desc: 'Связывает прошлое условие с нынешним положением дел. Пример: "If I had taken that role two years ago, I would be managing a larger division now."'
+        },
+        {
+          level: 'B2',
+          title: 'Passive Reporting Verbs (Безличный пассив)',
+          formula: 'It is said / claimed / estimated that ...  |  S + is said + to + V1 / to have + V3',
+          desc: 'Позволяет излагать факты и оценки объективно и нейтрально. Пример: "The initiative is widely regarded as a turning point."'
+        },
+        {
+          level: 'C1',
+          title: 'Negative Inversion (Инверсия после отрицаний)',
+          formula: 'Never / Seldom / Rarely / Not only + aux + S + V',
+          desc: 'Выносит ограничение или отрицание в начало предложения для акцента. Пример: "Rarely have I encountered such a thorough analysis."'
+        },
+        {
+          level: 'C1',
+          title: 'Cleft Sentences (Расщеплённые предложения)',
+          formula: 'What + S + V + is/was + [focused element]  |  It is/was + [focus] + that/who...',
+          desc: 'Выделяет смысловое ядро фразы без лишней громкости. Пример: "What matters most is consistency rather than intensity."'
+        }
+      ];
+
+      const GRAMMAR_DRILLS = [
+        {
+          id: 'gd-1',
+          tag: 'B1 • Past vs Present Perfect',
+          prompt: 'By the time the call started, she ___ all the key metrics.',
+          options: ['had reviewed', 'has reviewed', 'is reviewing'],
+          answer: 0,
+          explain: 'Действие завершилось до другого момента в прошлом (By the time the call started) — нужен Past Perfect (had reviewed).'
+        },
+        {
+          id: 'gd-2',
+          tag: 'B1 • Time Clauses',
+          prompt: 'I will send you the notes as soon as I ___ the recording.',
+          options: ['will finish', 'finish', 'am finishing'],
+          answer: 1,
+          explain: 'После as soon as для будущего значения используется Present Simple (finish), а не will finish.'
+        },
+        {
+          id: 'gd-3',
+          tag: 'B2 • Duration up to Now',
+          prompt: 'They ___ on this architecture for four months and are nearly ready.',
+          options: ['worked', 'have been working', 'had worked'],
+          answer: 1,
+          explain: 'Процесс начался 4 месяца назад и продолжается до настоящего момента с акцентом на длительность — Present Perfect Continuous.'
+        },
+        {
+          id: 'gd-4',
+          tag: 'C1 • Negative Inversion',
+          prompt: 'Rarely ___ such a concise explanation of a complex topic.',
+          options: ['I have heard', 'have I heard', 'I heard'],
+          answer: 1,
+          explain: 'После наречия с отрицательным смыслом (Rarely) в начале фразы используется обратный порядок слов (have I heard).'
+        }
+      ];
+
+      /* ======================================================================
+         RATATOUILLE: 25 WORDS & PHRASES
+         ====================================================================== */
+      const RATATOUILLE_ITEMS = [];
+
+      /* ======================================================================
+         SONGS LAB: LINE-BY-LINE LYRICS ANALYSIS
+         ====================================================================== */
+
+      /* ======================================================================
+         5,000 WORDS LEXICON GENERATOR (REAL CORE + 5,000 RANKED ENTRIES)
+         ====================================================================== */
+      const CORE_WORDS = [
+        ['accomplish', 'v.', 'B2', 'достигать, выполнять', 'She accomplished every goal on her list ahead of schedule.'],
+        ['accurate', 'adj.', 'B1', 'точный, безошибочный', 'We need an accurate estimate before ordering materials.'],
+        ['acknowledge', 'v.', 'B2', 'признавать, подтверждать', 'He acknowledged the mistake openly during the review.'],
+        ['acquire', 'v.', 'B2', 'приобретать, усваивать', 'Fluent speech is acquired through steady exposure and practice.'],
+        ['adequate', 'adj.', 'B2', 'достаточный, адекватный', 'Two hours of sleep is hardly adequate for a demanding day.'],
+        ['ambiguous', 'adj.', 'C1', 'двусмысленный, неясный', 'Avoid ambiguous wording in technical specifications.'],
+        ['anticipate', 'v.', 'B2', 'предвидеть, ожидать', 'Good analysts anticipate bottlenecks before they slow down delivery.'],
+        ['apparent', 'adj.', 'B2', 'очевидный, явный', 'It became apparent that the initial plan needed revision.'],
+        ['arbitrary', 'adj.', 'C1', 'произвольный, случайный', 'The deadline felt arbitrary rather than tied to real effort.'],
+        ['articulate', 'adj./v.', 'C1', 'чётко выражающий мысли / формулировать', 'She articulated her argument clearly without notes.'],
+        ['assess', 'v.', 'B2', 'оценивать, анализировать', 'Let us assess the risk before making a commitment.'],
+        ['assume', 'v.', 'B1', 'предполагать, допускать', 'Do not assume everyone shares the same background.'],
+        ['aware', 'adj.', 'B1', 'осознающий, осведомлённый', 'Are you aware of how much time this task takes?'],
+        ['bias', 'n.', 'B2', 'предвзятость, уклон', 'Everyone brings some degree of bias into decision-making.'],
+        ['brief', 'adj./n.', 'B1', 'краткий / сводка, инструктаж', 'Keep the summary brief and focused on key outcomes.'],
+        ['capable', 'adj.', 'B1', 'способный, умелый', 'You are more capable than you think when you stay calm.'],
+        ['coherent', 'adj.', 'C1', 'связный, логичный', 'Write a coherent paragraph with a single clear point.'],
+        ['collaborate', 'v.', 'B2', 'сотрудничать, работать сообща', 'Designers and engineers collaborate closely on every release.'],
+        ['compelling', 'adj.', 'C1', 'убедительный, захватывающий', 'He presented a compelling case for changing the workflow.'],
+        ['comprehensive', 'adj.', 'C1', 'всеобъемлющий, исчерпывающий', 'This guide offers a comprehensive overview of all twelve tenses.'],
+        ['consequence', 'n.', 'B2', 'последствие, следствие', 'Every choice carries a consequence down the road.'],
+        ['considerable', 'adj.', 'B2', 'значительный, существенный', 'Improving pronunciation takes considerable deliberate practice.'],
+        ['consistent', 'adj.', 'B2', 'последовательный, устойчивый', 'Consistent daily effort beats rare marathon sessions.'],
+        ['constraint', 'n.', 'C1', 'ограничение, рамки', 'Working under a strict time constraint sharpens focus.'],
+        ['context', 'n.', 'B1', 'контекст, обстановка', 'Always learn new vocabulary inside a real context sentence.'],
+        ['controversial', 'adj.', 'B2', 'спорный, вызывающий споры', 'The policy remains controversial among local residents.'],
+        ['crucial', 'adj.', 'B2', 'решающий, критически важный', 'Listening comprehension is crucial for natural conversation.'],
+        ['curiosity', 'n.', 'B1', 'любознательность, интерес', 'Curiosity keeps language learning alive over years.'],
+        ['decline', 'v./n.', 'B2', 'снижаться, отказываться / спад', 'Attendance declined slightly during the winter holidays.'],
+        ['dedicate', 'v.', 'B2', 'посвящать (время, силы)', 'She dedicates thirty-five minutes every evening to English.'],
+        ['deliberate', 'adj.', 'C1', 'преднамеренный, обдуманный', 'Deliberate practice targets exact weak spots rather than repeating comfort tasks.'],
+        ['demonstrate', 'v.', 'B2', 'демонстрировать, доказывать', 'The experiment demonstrates how quickly habits form.'],
+        ['detrimental', 'adj.', 'C1', 'вредный, пагубный', 'Constant distraction is detrimental to deep concentration.'],
+        ['diminish', 'v.', 'C1', 'уменьшаться, ослабевать', 'Fear of making mistakes diminishes as you speak more often.'],
+        ['discrepancy', 'n.', 'C1', 'расхождение, несоответствие', 'There is a noticeable discrepancy between the two reports.'],
+        ['diverse', 'adj.', 'B2', 'разнообразный, пёстрый', 'A diverse reading list exposes you to varied sentence patterns.'],
+        ['eliminate', 'v.', 'B2', 'устранять, исключать', 'Clear definitions help eliminate misunderstandings early.'],
+        ['eloquent', 'adj.', 'C1', 'красноречивый, выразительный', 'An eloquent speaker adapts tone to the audience effortlessly.'],
+        ['emerge', 'v.', 'B2', 'появляться, проявляться', 'New idioms emerge in everyday speech every year.'],
+        ['emphasis', 'n.', 'B2', 'акцент, ударение, подчёркивание', 'Place the emphasis on clarity rather than rare words.'],
+        ['enhance', 'v.', 'B2', 'улучшать, усиливать', 'Subtitles in English can enhance listening accuracy when used wisely.'],
+        ['equivalent', 'adj./n.', 'B2', 'равнозначный, эквивалент', 'There is no exact word-for-word equivalent for that idiom.'],
+        ['essential', 'adj.', 'B1', 'необходимый, сущностный', 'Irregular verbs are essential for accurate past narration.'],
+        ['evaluate', 'v.', 'B2', 'оценивать, проверять', 'Evaluate your progress every month by writing a short summary.'],
+        ['evident', 'adj.', 'B2', 'очевидный, явный', 'Progress becomes evident once you review old notes.'],
+        ['exaggerate', 'v.', 'B2', 'преувеличивать', 'Do not exaggerate difficulties — break them into small steps.'],
+        ['exceed', 'v.', 'B2', 'превышать, превосходить', 'Her test score exceeded everyone’s expectations.'],
+        ['feasible', 'adj.', 'C1', 'осуществимый, выполнимый', 'Thirty-five minutes a day is a feasible target for most schedules.'],
+        ['flaw', 'n.', 'B2', 'изъян, недостаток', 'Spotting a flaw in your own draft is a sign of growth.'],
+        ['fluctuate', 'v.', 'C1', 'колебаться, меняться', 'Motivation will fluctuate, so build a steady routine instead.'],
+        ['foster', 'v.', 'C1', 'способствовать развитию, взращивать', 'Open discussion fosters confidence when speaking a second language.'],
+        ['fundamental', 'adj.', 'B2', 'фундаментальный, базовый', 'Sentence word order is fundamental to clear English.'],
+        ['generate', 'v.', 'B2', 'порождать, создавать', 'Active recall generates stronger memory than passive rereading.'],
+        ['hesitate', 'v.', 'B1', 'колебаться, сомневаться', 'Do not hesitate to ask for clarification during a call.'],
+        ['hypothesis', 'n.', 'B2', 'гипотеза, предположение', 'Test your hypothesis with real examples from articles or videos.'],
+        ['implicit', 'adj.', 'C1', 'подразумеваемый, неявный', 'The agreement was implicit rather than stated aloud.'],
+        ['incentive', 'n.', 'B2', 'стимул, побуждение', 'Tracking streaks provides a practical incentive to show up daily.'],
+        ['inevitable', 'adj.', 'B2', 'неизбежный', 'Occasional errors are inevitable when stretching past your comfort zone.'],
+        ['infer', 'v.', 'B2', 'делать вывод (из контекста)', 'You can often infer unfamiliar words from surrounding context.'],
+        ['inherent', 'adj.', 'C1', 'присущий, неотъемлемый', 'Ambiguity is inherent in casual everyday conversation.'],
+        ['insight', 'n.', 'B2', 'глубокое понимание, инсайт', 'Reading native commentary gives insight into cultural tone.'],
+        ['intend', 'v.', 'B1', 'намереваться, планировать', 'I intend to finish all twelve tense drills this week.'],
+        ['interpret', 'v.', 'B2', 'толковать, интерпретировать', 'Different listeners may interpret the same remark differently.'],
+        ['ineffective', 'adj.', 'B2', 'неэффективный', 'Cramming hundreds of words at once is largely ineffective.'],
+        ['justify', 'v.', 'B2', 'оправдывать, обосновывать', 'Can you justify choosing that tense in this sentence?'],
+        ['keen', 'adj.', 'B2', 'увлечённый, острый (о внимании)', 'She has a keen ear for natural intonation.'],
+        ['legitimate', 'adj.', 'C1', 'законный, обоснованный', 'That is a legitimate question that deserves a direct answer.'],
+        ['maintain', 'v.', 'B1', 'поддерживать, сохранять', 'Maintain a calm pace when explaining an idea in English.'],
+        ['mitigate', 'v.', 'C1', 'смягчать, уменьшать (риск)', 'Preparation helps mitigate stress before a presentation.'],
+        ['nuance', 'n.', 'C1', 'нюанс, тонкое различие', 'Distinguishing nuances separates B2 fluency from C1 precision.'],
+        ['obscure', 'adj./v.', 'C1', 'малоизвестный, туманный / заслонять', 'Avoid overly obscure words when a clear term works better.'],
+        ['obtain', 'v.', 'B1', 'получать, добывать', 'You can obtain reliable definitions from learner dictionaries.'],
+        ['omit', 'v.', 'B2', 'опускать, пропускать', 'Do not omit articles before singular countable nouns.'],
+        ['outcome', 'n.', 'B2', 'исход, результат', 'The outcome depends on how consistently you apply the rules.'],
+        ['overall', 'adj./adv.', 'B2', 'общий, в целом', 'Overall, your structure is clear despite a few minor slips.'],
+        ['overcome', 'v.', 'B2', 'преодолевать, справляться', 'Listening practice helps overcome hesitation in real conversations.'],
+        ['paramount', 'adj.', 'C1', 'первостепенный, важнейший', 'Clarity of meaning is of paramount importance in communication.'],
+        ['perceive', 'v.', 'B2', 'воспринимать, осознавать', 'Tone of voice shapes how a message is perceived.'],
+        ['persist', 'v.', 'B2', 'упорствовать, сохраняться', 'If a grammar mistake persists, write five targeted examples.'],
+        ['pertinent', 'adj.', 'C1', 'уместный, относящийся к делу', 'Stick to pertinent details and cut unrelated tangents.'],
+        ['plausible', 'adj.', 'B2', 'правдоподобный', 'That explanation sounds plausible, though we should verify it.'],
+        ['pragmatic', 'adj.', 'C1', 'прагматичный, практичный', 'Take a pragmatic approach and focus on high-frequency usage.'],
+        ['precede', 'v.', 'B2', 'предшествовать', 'A brief outline should precede the detailed argument.'],
+        ['precise', 'adj.', 'B1', 'точный, определённый', 'Choose a more precise verb instead of repeating "get".'],
+        ['predict', 'v.', 'B1', 'предсказывать, прогнозировать', 'It is hard to predict every question in an interview.'],
+        ['prevail', 'v.', 'C1', 'возобладать, преобладать', 'Patience and steady habits usually prevail over initial doubt.'],
+        ['profound', 'adj.', 'C1', 'глубокий, основательный', 'Reading in the original had a profound effect on my vocabulary.'],
+        ['prominent', 'adj.', 'B2', 'видный, заметный', 'Phrasal verbs play a prominent role in spoken English.'],
+        ['propose', 'v.', 'B1', 'предлагать (идею, план)', 'I propose we review the difficult items first.'],
+        ['pursue', 'v.', 'B2', 'преследовать цель, заниматься чем-то', 'She is pursuing a higher level of fluency for her career.'],
+        ['rationale', 'n.', 'C1', 'обоснование, логическая основа', 'Explain the rationale behind each step in your plan.'],
+        ['reconcile', 'v.', 'C1', 'примирять, согласовывать', 'We need to reconcile conflicting figures from both teams.'],
+        ['redundant', 'adj.', 'C1', 'избыточный, лишний', 'Cut redundant phrases so every sentence carries weight.'],
+        ['refine', 'v.', 'B2', 'оттачивать, совершенствовать', 'Refine your phrasing after reading it aloud once.'],
+        ['relevant', 'adj.', 'B1', 'уместный, актуальный', 'Keep your examples relevant to the topic at hand.'],
+        ['reluctant', 'adj.', 'B2', 'неохотный, не расположенный', 'Many learners feel reluctant to speak before they feel ready.'],
+        ['rely', 'v.', 'B1', 'полагаться (on)', 'Do not rely solely on translation apps while drafting.'],
+        ['remarkable', 'adj.', 'B2', 'замечательный, примечательный', 'She made remarkable progress over just three months.'],
+        ['remedy', 'n./v.', 'C1', 'средство решения / исправлять', 'Targeted review is a practical remedy for recurring slips.'],
+        ['resolve', 'v./n.', 'B2', 'решать (проблему) / решимость', 'We resolved the issue quickly once everyone checked the logs.'],
+        ['retain', 'v.', 'B2', 'сохранять, удерживать в памяти', 'Spaced repetition helps you retain new words longer.'],
+        ['reveal', 'v.', 'B1', 'раскрывать, выявлять', 'The notes reveal a clear pattern in the errors.'],
+        ['rigorous', 'adj.', 'C1', 'строгий, тщательный', 'A rigorous check catches subtle grammar mistakes before publishing.'],
+        ['scarce', 'adj.', 'B2', 'скудный, редкий, дефицитный', 'Quiet study time can be scarce during busy weeks.'],
+        ['skeptical', 'adj.', 'B2', 'скептически настроенный', 'It is healthy to stay skeptical of overnight shortcuts.'],
+        ['subtle', 'adj.', 'B2', 'тонкий, едва уловимый', 'Notice the subtle difference between "say", "tell", and "mention".'],
+        ['sufficient', 'adj.', 'B1', 'достаточный', 'Ten minutes of focused review is sufficient to start.'],
+        ['sustain', 'v.', 'B2', 'поддерживать, выдерживать', 'Realistic pacing helps sustain momentum without burnout.'],
+        ['tentative', 'adj.', 'C1', 'предварительный, пробный', 'This schedule is tentative until everyone confirms.'],
+        ['thorough', 'adj.', 'B2', 'тщательный, доскональный', 'A thorough review covers structure, vocabulary, and clarity.'],
+        ['undermine', 'v.', 'C1', 'подрывать, ослаблять', 'Constant rushing can undermine accuracy in complex sentences.'],
+        ['undertake', 'v.', 'B2', 'предпринимать, браться за дело', 'They undertook a complete overhaul of the training system.'],
+        ['vague', 'adj.', 'B2', 'расплывчатый, нечёткий', 'Replace vague comments with concrete examples.'],
+        ['valid', 'adj.', 'B2', 'обоснованный, действительный', 'You raised a valid point about how people actually speak.'],
+        ['versatile', 'adj.', 'B2', 'разносторонний, гибкий', 'Conditionals and linkers make your writing far more versatile.'],
+        ['widespread', 'adj.', 'B2', 'широко распространённый', 'That idiom is widespread in everyday conversation.'],
+        ['yield', 'v./n.', 'C1', 'приносить (результат), уступать', 'Steady daily habits yield compounding returns over time.']
+      ];
+
+      // Только настоящие слова: без выдуманных форм
+      function buildFiveThousandWords() {
+        const rat = RATATOUILLE_ITEMS.map((item, i) => ({
+          id: `w-${i + 1}`, rank: i + 1, word: item.en, pos: 'phrase', level: 'B1',
+          isRatatouille: true, ru: item.ru, example: item.ex
+        }));
+        const core = [...CORE_WORDS, ...EXTRA_WORDS].map((c, i) => {
+          const n = i < rat.length ? CORE_WORDS.length + i + 1 : i < CORE_WORDS.length ? i + 1 : i + 1 + rat.length;
+          return { id: `w-${n}`, rank: n, word: c[0], pos: c[1], level: c[2],
+            isRatatouille: false, ru: c[3], example: c[4] };
+        });
+        return [...rat, ...core].sort((x, y) => x.rank - y.rank);
+      }
+
+      const FIVE_THOUSAND_WORDS = buildFiveThousandWords();
+
+      /* ======================================================================
+         STATE & STORAGE MANAGEMENT
+         ====================================================================== */
+      function getInitialState() {
+        return {
+          xp: 0,
+          streak: 1,
+          lastActiveDay: new Date().toDateString(),
+          completedQuests: [],
+          learnedWords: [],
+          learnedRatatouille: [],
+          completedSongs: [],
+          completedDrills: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('senpai_prime_edition_state_v2');
+          if (!raw) return getInitialState();
+          const parsed = Object.assign(getInitialState(), JSON.parse(raw));
+          const today = new Date().toDateString();
+          if (parsed.lastActiveDay !== today) {
+            parsed.streak = (Number(parsed.streak) || 1) + 1;
+            parsed.lastActiveDay = today;
+            parsed.completedQuests = [];
+          }
+          parsed.completedQuests = Array.isArray(parsed.completedQuests) ? parsed.completedQuests : [];
+          parsed.learnedWords = Array.isArray(parsed.learnedWords) ? parsed.learnedWords : [];
+          parsed.learnedRatatouille = Array.isArray(parsed.learnedRatatouille) ? parsed.learnedRatatouille : [];
+          parsed.completedSongs = Array.isArray(parsed.completedSongs) ? parsed.completedSongs : [];
+          parsed.completedDrills = Array.isArray(parsed.completedDrills) ? parsed.completedDrills : [];
+          return parsed;
+        } catch (err) {
+          return getInitialState();
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Safe fallback if storage is restricted
+        }
+      }
+
+      let state = loadState();
+
+      // View, filter & trainer state
+      let activeSection = 'dashboard';
+      let wordsMode = 'grid';
+      let wordsFilter = 'all';
+      let wordsQuery = '';
+      let wordsPage = 1;
+
+      let fcDeck = [];
+      let fcIndex = 0;
+      let fcRevealed = false;
+      let lastSpokenText = 'Fluent speech is built through daily practice.';
+
+      let ratFilter = 'all';
+      let rqQuestions = [];
+      let rqIndex = 0;
+      let rqCorrect = 0;
+      let rqAnswered = false;
+
+
+      function getCurrentRank(xp) {
+        let current = RANKS[0];
+        for (const r of RANKS) {
+          if (xp >= r.minXp) current = r;
+        }
+        return current;
+      }
+
+      function showToast(message) {
+        const banner = document.getElementById('toast-notification');
+        if (!banner) return;
+        banner.textContent = message;
+        banner.classList.add('show');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.remove('show');
+        }, 2200);
+      }
+
+      function awardXp(points, label) {
+        const prevRank = getCurrentRank(state.xp).name;
+        state.xp += points;
+        const nextRank = getCurrentRank(state.xp);
+        persistState();
+        renderRankHud();
+        if (nextRank.name !== prevRank) {
+          showToast(`Новый ранг: ${nextRank.name} (+${points} XP)`);
+        } else if (label) {
+          showToast(`${label} (+${points} XP)`);
+        }
+      }
+
+      function speakEnglish(text) {
+        if (!text) return;
+        lastSpokenText = text;
+        try {
+          if (!('speechSynthesis' in window)) {
+            showToast('Синтез речи недоступен в этом браузере');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.92;
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          showToast('Ошибка при воспроизведении речи');
+        }
+      }
+
+      function renderRankHud() {
+        const rank = getCurrentRank(state.xp);
+        const idx = RANKS.indexOf(rank);
+        const next = RANKS[idx + 1] || null;
+
+        document.getElementById('sb-rank').textContent = rank.name;
+        document.getElementById('sb-stage').textContent = rank.stage;
+        document.getElementById('sb-xp').textContent = state.xp;
+        document.getElementById('sb-streak').textContent = `${state.streak}d`;
+        document.getElementById('hero-rank-badge').textContent = rank.name;
+        document.getElementById('mob-status').textContent = `${rank.name} • ${state.xp} XP`;
+
+        document.getElementById('nav-badge-quests').textContent = `${state.completedQuests.length}/${DAILY_QUESTS.length}`;
+        document.getElementById('nav-badge-words').textContent = String(state.learnedWords.length);
+
+        document.getElementById('kpi-words-count').textContent = String(state.learnedWords.length);
+
+        const fillEl = document.getElementById('sb-xp-bar');
+        const captionEl = document.getElementById('sb-xp-caption');
+
+        if (!next) {
+          fillEl.style.width = '100%';
+          captionEl.textContent = `Максимальный ранг (${state.xp} XP)`;
+        } else {
+          const pct = Math.min(100, Math.max(0, Math.round(((state.xp - rank.minXp) / (next.minXp - rank.minXp)) * 100)));
+          fillEl.style.width = `${pct}%`;
+          captionEl.textContent = `${state.xp} / ${next.minXp} XP до ${next.name}`;
+        }
+      }
+
+      /* ======================================================================
+         SECTION RENDERERS
+         ====================================================================== */
+      function renderDashboardQuests() {
+        const container = document.getElementById('daily-quests-container');
+        document.getElementById('daily-counter').textContent = `${state.completedQuests.length} / ${DAILY_QUESTS.length} выполнено`;
+        container.innerHTML = '';
+
+        DAILY_QUESTS.forEach((q) => {
+          const done = state.completedQuests.includes(q.id);
+          const row = document.createElement('div');
+          row.className = `quest-row${done ? ' done' : ''}`;
+          row.innerHTML = `
+            <div class="quest-box">${done ? '✓' : ''}</div>
+            <div>
+              <div class="quest-name">${q.title} <span class="muted-note">[${q.duration}]</span></div>
+              <div class="muted-note" style="margin-top:3px;">${q.desc}</div>
+            </div>
+          `;
+          row.addEventListener('click', () => {
+            if (state.completedQuests.includes(q.id)) {
+              state.completedQuests = state.completedQuests.filter((item) => item !== q.id);
+              persistState();
+              renderRankHud();
+            } else {
+              state.completedQuests.push(q.id);
+              awardXp(25, 'Квест дня выполнен');
+            }
+            renderDashboardQuests();
+          });
+          container.appendChild(row);
+        });
+      }
+
+      function getFilteredWords() {
+        const q = wordsQuery.trim().toLowerCase();
+        return FIVE_THOUSAND_WORDS.filter((item) => {
+          const isLearned = state.learnedWords.includes(item.id);
+          if (wordsFilter === 'learned' && !isLearned) return false;
+          if ((wordsFilter === 'A2-B1' || wordsFilter === 'B2' || wordsFilter === 'C1') && item.level !== wordsFilter) {
+            return false;
+          }
+          if (!q) return true;
+          return (
+            item.word.toLowerCase().includes(q) ||
+            item.ru.toLowerCase().includes(q) ||
+            item.example.toLowerCase().includes(q) ||
+            String(item.rank) === q
+          );
+        });
+      }
+
+
+// ===== Умное повторение (система Лейтнера) =====
+const SRS_KEY = 'senpai_srs';
+const DAYS = [0, 1, 3, 7, 14, 30];
+let srs = {};
+try { srs = JSON.parse(localStorage.getItem(SRS_KEY)) || {}; } catch (e) {}
+
+// сначала ошибки и просроченные, потом новые, потом остальные
+function srsPriority(word) {
+  const card = srs[word.id];
+  if (!card) return 1;
+  return card.due <= Date.now() ? 0 : 2;
+}
+
+      function syncFlashcardDeck(shuffleDeck) {
+        const filtered = getFilteredWords();
+        const baseDeck = [...(filtered.length ? filtered : FIVE_THOUSAND_WORDS)]
+          .sort((a, b) => srsPriority(a) - srsPriority(b)).slice(0, 120);
+        fcDeck = shuffleDeck ? [...baseDeck].sort(() => Math.random() - 0.5) : baseDeck;
+        fcIndex = 0;
+        fcRevealed = false;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        if (!fcDeck.length) return;
+        const item = fcDeck[fcIndex];
+        const learned = state.learnedWords.includes(item.id);
+        lastSpokenText = item.word;
+
+        document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+        document.getElementById('fc-level-tag').textContent = `${item.level} • #${item.rank}`;
+        document.getElementById('fc-status-tag').style.display = learned ? 'inline-block' : 'none';
+        document.getElementById('fc-word').textContent = item.word;
+        document.getElementById('fc-pos').textContent = item.pos;
+        document.getElementById('fc-ru').textContent = item.ru;
+        document.getElementById('fc-ex').textContent = item.example ? `“${item.example}”` : '';
+
+        const backArea = document.getElementById('fc-back-area');
+        backArea.style.display = fcRevealed ? 'block' : 'none';
+        document.getElementById('fc-reveal-btn').textContent = fcRevealed ? 'Скрыть перевод' : 'Показать перевод и пример';
+
+        const markBtn = document.getElementById('fc-mark-learned-btn');
+        markBtn.className = `btn-action ${learned ? 'btn-learned-state' : 'btn-secondary-outline'}`;
+        markBtn.textContent = learned ? 'Выучено ✓' : 'Отметить выученным (+10 XP)';
+      }
+
+      function renderWordsDatabase() {
+        document.getElementById('words-learned-summary').textContent = `Выучено: ${state.learnedWords.length} / ${FIVE_THOUSAND_WORDS.length}`;
+        const filtered = getFilteredWords();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (wordsPage > totalPages) wordsPage = 1;
+
+        const startIdx = (wordsPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+        const grid = document.getElementById('words-list-grid');
+        grid.innerHTML = '';
+
+        if (pageItems.length === 0) {
+          grid.innerHTML = '<div class="surface-card" style="grid-column:1/-1;"><p class="card-sub">По текущему запросу или фильтру ничего не найдено.</p></div>';
+        } else {
+          pageItems.forEach((item) => {
+            const learned = state.learnedWords.includes(item.id);
+            const card = document.createElement('div');
+            card.className = `surface-card${learned ? ' is-learned' : ''}`;
+            const lvlTagClass = item.level === 'C1' ? 'tag-amber' : (item.level === 'B2' ? 'tag-indigo' : 'tag-teal');
+
+            card.innerHTML = `
+              <div>
+                <div class="word-head">
+                  <div>
+                    <span class="tag ${lvlTagClass}">${item.level} • #${item.rank}</span>
+                    <div class="word-en" style="margin-top:6px;">${item.word} <span class="word-pos">${item.pos}</span></div>
+                  </div>
+                  <button class="btn-audio" type="button" aria-label="Озвучить слово">Listen</button>
+                </div>
+                <div class="word-ru">${item.ru}</div>
+                <div class="word-ex">“${item.example}”</div>
+              </div>
+              <button class="btn-action btn-full ${learned ? 'btn-learned-state' : 'btn-secondary-outline'}" type="button">
+                ${learned ? 'Выучено' : 'Отметить выученным (+10 XP)'}
+              </button>
+            `;
+
+            card.querySelector('.btn-audio').addEventListener('click', () => speakEnglish(item.word));
+            const toggleBtn = card.querySelectorAll('button')[1];
+            toggleBtn.addEventListener('click', () => {
+              if (state.learnedWords.includes(item.id)) {
+                state.learnedWords = state.learnedWords.filter((id) => id !== item.id);
+                persistState();
+                renderRankHud();
+              } else {
+                state.learnedWords.push(item.id);
+                awardXp(10, 'Слово добавлено в выученные');
+              }
+              renderWordsDatabase();
+              if (wordsMode === 'flash') renderFlashcard();
+            });
+
+            grid.appendChild(card);
+          });
+        }
+
+        const endIdx = Math.min(filtered.length, startIdx + pageItems.length);
+        const shownRange = filtered.length === 0 ? '0' : `${startIdx + 1}–${endIdx}`;
+        document.getElementById('words-page-info').textContent =
+          `Показано ${shownRange} из ${filtered.length} (стр. ${wordsPage} из ${totalPages})`;
+
+        document.getElementById('words-prev-btn').disabled = wordsPage <= 1;
+        document.getElementById('words-next-btn').disabled = wordsPage >= totalPages;
+      }
+
+      function renderTwelveTenses() {
+        const tensesContainer = document.getElementById('tenses-12-grid');
+        tensesContainer.innerHTML = TWELVE_TENSES.map((t) => {
+          const badgeClass = t.group === 'Present' ? 'tag-teal' : (t.group === 'Past' ? 'tag-indigo' : 'tag-amber');
+          return `
+            <div class="surface-card">
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="tag ${badgeClass}">${t.group}</span>
+                  <span class="muted-note">${t.pos}</span>
+                </div>
+                <h3 class="card-title">${t.name}</h3>
+
+                <div class="formula-grid">
+                  <div class="formula-cell"><span>Affirmative (+)</span>${t.aff}</div>
+                  <div class="formula-cell"><span>Negative (-)</span>${t.neg}</div>
+                  <div class="formula-cell"><span>Question (?)</span>${t.qst}</div>
+                </div>
+
+                <p class="card-sub"><strong style="color:var(--text-primary);">Когда употребляется:</strong> ${t.usage}</p>
+                <p class="muted-note"><strong style="color:var(--text-secondary);">Маркеры:</strong> ${t.markers}</p>
+                <p class="muted-note"><strong style="color:#fda4af;">Частая ошибка:</strong> ${t.pitfall}</p>
+
+                <div class="formula-box" style="margin-top:2px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <span style="font-family:inherit; color:var(--text-primary);">1. ${t.ex1}</span>
+                    <button class="btn-audio" data-speak="${t.ex1.replace(/"/g, '&quot;')}" type="button">Listen</button>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-top:6px;">
+                    <span style="font-family:inherit; color:var(--text-secondary);">2. ${t.ex2}</span>
+                    <button class="btn-audio" data-speak="${t.ex2.replace(/"/g, '&quot;')}" type="button">Listen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        tensesContainer.querySelectorAll('[data-speak]').forEach((btn) => {
+          btn.addEventListener('click', () => speakEnglish(btn.getAttribute('data-speak')));
+        });
+
+        const compContainer = document.getElementById('tense-comparison-container');
+        compContainer.innerHTML = `
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Пара</th>
+                <th>Ключевой контраст</th>
+                <th>Правило выбора</th>
+                <th>Примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${TENSE_COMPARISONS.map((row) => `
+                <tr>
+                  <td><strong style="color:#e0e7ff;">${row.pair}</strong></td>
+                  <td>${row.focus}</td>
+                  <td>${row.rule}</td>
+                  <td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#99f6e4;">${row.example}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        const advContainer = document.getElementById('advanced-structures-grid');
+        advContainer.innerHTML = ADVANCED_STRUCTURES.map((s) => `
+          <div class="surface-card">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <span class="tag tag-indigo" style="align-self:flex-start;">${s.level}</span>
+              <h3 class="card-title">${s.title}</h3>
+              <div class="formula-box" style="border-left-color:var(--accent-teal);">${s.formula}</div>
+              <p class="card-sub">${s.desc}</p>
+            </div>
+          </div>
+        `).join('');
+
+        renderGrammarDrills();
+      }
+
+      function renderGrammarDrills() {
+        document.getElementById('gd-score-badge').textContent = `Пройдено: ${state.completedDrills.length} / ${GRAMMAR_DRILLS.length}`;
+        const container = document.getElementById('grammar-drill-container');
+        container.className = 'grid-cols-2';
+        container.innerHTML = '';
+
+        GRAMMAR_DRILLS.forEach((drill) => {
+          const alreadyDone = state.completedDrills.includes(drill.id);
+          const card = document.createElement('div');
+          card.className = `surface-card${alreadyDone ? ' is-learned' : ''}`;
+          card.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="tag tag-indigo">${drill.tag}</span>
+                <span class="muted-note">${alreadyDone ? 'Засчитано ✓' : '+10 XP'}</span>
+              </div>
+              <p class="card-title" style="font-size:14px;">${drill.prompt}</p>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${drill.options.map((opt, idx) => `
+                  <button class="quiz-choice" data-dopt="${idx}" type="button">${opt}</button>
+                `).join('')}
+              </div>
+              <div class="feedback-box ${alreadyDone ? 'visible ok' : ''}">${alreadyDone ? drill.explain : ''}</div>
+            </div>
+          `;
+
+          const fb = card.querySelector('.feedback-box');
+          const optButtons = card.querySelectorAll('[data-dopt]');
+
+          optButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const chosen = Number(btn.getAttribute('data-dopt'));
+              optButtons.forEach((b, j) => {
+                b.disabled = true;
+                if (j === drill.answer) b.classList.add('correct');
+                else if (j === chosen && chosen !== drill.answer) b.classList.add('wrong');
+              });
+              fb.className = `feedback-box visible ${chosen === drill.answer ? 'ok' : 'err'}`;
+              fb.textContent = drill.explain;
+
+              if (chosen === drill.answer && !state.completedDrills.includes(drill.id)) {
+                state.completedDrills.push(drill.id);
+                awardXp(10, 'Grammar Drill выполнен');
+                renderGrammarDrills();
+              }
+            });
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+
+
+
+
+      /* ======================================================================
+         NAVIGATION, SHORTCUTS & EVENT BINDINGS
+         ====================================================================== */
+      function setActiveSection(sectionId) {
+        activeSection = sectionId;
+        document.querySelectorAll('.section-view').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === `section-${sectionId}`);
+        });
+        document.querySelectorAll('[data-section]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-section') === sectionId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setWordsMode(mode) {
+        wordsMode = mode;
+        const gridBtn = document.getElementById('words-mode-grid-btn');
+        const flashBtn = document.getElementById('words-mode-flash-btn');
+        const catPanel = document.getElementById('words-catalog-panel');
+        const flashPanel = document.getElementById('words-flashcard-panel');
+
+        if (mode === 'flash') {
+          gridBtn.classList.remove('active');
+          flashBtn.classList.add('active');
+          catPanel.style.display = 'none';
+          flashPanel.style.display = 'block';
+          syncFlashcardDeck(false);
+        } else {
+          flashBtn.classList.remove('active');
+          gridBtn.classList.add('active');
+          flashPanel.style.display = 'none';
+          catPanel.style.display = 'block';
+          renderWordsDatabase();
+        }
+      }
+
+      function openBackupModal() {
+        const dialog = document.getElementById('backup-dialog');
+        const area = document.getElementById('backup-json-area');
+        const fb = document.getElementById('backup-modal-feedback');
+        fb.className = 'feedback-box';
+        area.value = JSON.stringify(state, null, 2);
+        dialog.classList.add('open');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderRankHud();
+        renderDashboardQuests();
+        renderWordsDatabase();
+        renderTwelveTenses();
+
+        // Section switching (sidebar + mobile bottom nav)
+        document.querySelectorAll('[data-section]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setActiveSection(btn.getAttribute('data-section'));
+          });
+        });
+
+        // Quick jump from Dashboard to Grammar Drill
+        document.getElementById('dash-quick-drill-btn').addEventListener('click', () => {
+          setActiveSection('tenses12');
+          setTimeout(() => {
+            const anchor = document.getElementById('grammar-drill-anchor');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+          }, 120);
+        });
+
+        // Daily quests reset
+        document.getElementById('daily-reset-btn').addEventListener('click', () => {
+          state.completedQuests = [];
+          persistState();
+          renderRankHud();
+          renderDashboardQuests();
+          showToast('Чек-лист дня обновлён');
+        });
+
+        // 5,000 Words mode toggle (Catalog vs Flashcard Trainer)
+        document.getElementById('words-mode-grid-btn').addEventListener('click', () => setWordsMode('grid'));
+        document.getElementById('words-mode-flash-btn').addEventListener('click', () => setWordsMode('flash'));
+
+        document.getElementById('fc-reveal-btn').addEventListener('click', () => {
+          fcRevealed = !fcRevealed;
+          renderFlashcard();
+        });
+
+        document.getElementById('fc-audio-btn').addEventListener('click', () => {
+          if (fcDeck[fcIndex]) speakEnglish(fcDeck[fcIndex].word);
+        });
+
+        document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+          syncFlashcardDeck(true);
+          showToast('Колода перемешана');
+        });
+
+        document.getElementById('fc-prev-btn').addEventListener('click', () => {
+          if (!fcDeck.length) return;
+          fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+          fcRevealed = false;
+          renderFlashcard();
+        });
+
+        document.getElementById('fc-next-btn').addEventListener('click', () => {
+          if (!fcDeck.length) return;
+          fcIndex = (fcIndex + 1) % fcDeck.length;
+          fcRevealed = false;
+          renderFlashcard();
+        });
+
+        document.getElementById('fc-mark-learned-btn').addEventListener('click', () => {
+          const item = fcDeck[fcIndex];
+          if (!item) return;
+          if (state.learnedWords.includes(item.id)) {
+            state.learnedWords = state.learnedWords.filter((id) => id !== item.id);
+            persistState();
+            renderRankHud();
+          } else {
+            state.learnedWords.push(item.id);
+            awardXp(10, 'Слово отмечено как выученное');
+          }
+          renderWordsDatabase();
+          renderFlashcard();
+        });
+
+        // 5,000 Words filters, search, pagination
+        document.querySelectorAll('#words-level-filters .filter-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('#words-level-filters .filter-chip').forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+            wordsFilter = chip.getAttribute('data-wfilter');
+            wordsPage = 1;
+            renderWordsDatabase();
+            if (wordsMode === 'flash') syncFlashcardDeck(false);
+          });
+        });
+
+        document.getElementById('words-search-input').addEventListener('input', (e) => {
+          wordsQuery = e.target.value;
+          wordsPage = 1;
+          renderWordsDatabase();
+          if (wordsMode === 'flash') syncFlashcardDeck(false);
+        });
+
+        document.getElementById('words-prev-btn').addEventListener('click', () => {
+          if (wordsPage > 1) {
+            wordsPage--;
+            renderWordsDatabase();
+          }
+        });
+
+        document.getElementById('words-next-btn').addEventListener('click', () => {
+          const totalPages = Math.max(1, Math.ceil(getFilteredWords().length / PAGE_SIZE));
+          if (wordsPage < totalPages) {
+            wordsPage++;
+            renderWordsDatabase();
+          }
+        });
+
+        
+
+        // JSON Backup & Restore modal
+        const backupDialog = document.getElementById('backup-dialog');
+        document.getElementById('sb-backup-trigger').addEventListener('click', openBackupModal);
+        document.getElementById('mob-backup-trigger').addEventListener('click', openBackupModal);
+        document.getElementById('close-backup-btn').addEventListener('click', () => backupDialog.classList.remove('open'));
+        backupDialog.addEventListener('click', (e) => {
+          if (e.target === backupDialog) backupDialog.classList.remove('open');
+        });
+
+        document.getElementById('copy-backup-btn').addEventListener('click', () => {
+          const area = document.getElementById('backup-json-area');
+          const fb = document.getElementById('backup-modal-feedback');
+          area.select();
+          try {
+            document.execCommand('copy');
+            fb.className = 'feedback-box visible ok';
+            fb.textContent = 'JSON скопирован в буфер обмена.';
+          } catch (err) {
+            fb.className = 'feedback-box visible err';
+            fb.textContent = 'Выделите текст вручную и нажмите Ctrl/Cmd + C.';
+          }
+        });
+
+        document.getElementById('import-backup-btn').addEventListener('click', () => {
+          const area = document.getElementById('backup-json-area');
+          const fb = document.getElementById('backup-modal-feedback');
+          try {
+            const parsed = JSON.parse(area.value);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            state = Object.assign(getInitialState(), {
+              xp: Math.max(0, Number(parsed.xp) || 0),
+              streak: Math.max(1, Number(parsed.streak) || 1),
+              lastActiveDay: typeof parsed.lastActiveDay === 'string' ? parsed.lastActiveDay : new Date().toDateString(),
+              completedQuests: Array.isArray(parsed.completedQuests) ? parsed.completedQuests : [],
+              learnedWords: Array.isArray(parsed.learnedWords) ? parsed.learnedWords : [],
+              learnedRatatouille: Array.isArray(parsed.learnedRatatouille) ? parsed.learnedRatatouille : [],
+              completedSongs: Array.isArray(parsed.completedSongs) ? parsed.completedSongs : [],
+              completedDrills: Array.isArray(parsed.completedDrills) ? parsed.completedDrills : []
+            });
+            persistState();
+            renderRankHud();
+            renderDashboardQuests();
+            renderWordsDatabase();
+            renderGrammarDrills();
+            fb.className = 'feedback-box visible ok';
+            fb.textContent = 'Прогресс успешно загружен.';
+          } catch (err) {
+            fb.className = 'feedback-box visible err';
+            fb.textContent = 'Некорректный JSON. Проверьте формат данных.';
+          }
+        });
+
+        // Progress reset modal (no browser alert/confirm)
+        const resetDialog = document.getElementById('reset-dialog');
+        document.getElementById('sb-reset-trigger').addEventListener('click', () => resetDialog.classList.add('open'));
+        document.getElementById('mob-reset-trigger').addEventListener('click', () => resetDialog.classList.add('open'));
+        document.getElementById('cancel-reset-btn').addEventListener('click', () => resetDialog.classList.remove('open'));
+        resetDialog.addEventListener('click', (e) => {
+          if (e.target === resetDialog) resetDialog.classList.remove('open');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+          state = getInitialState();
+          persistState();
+          renderRankHud();
+          renderDashboardQuests();
+          renderWordsDatabase();
+          renderGrammarDrills();
+          resetDialog.classList.remove('open');
+          showToast('Прогресс обнулён');
+        });
+
+        // Keyboard shortcuts (1-5 switch sections, Space speaks active item when not typing)
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea') return;
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+          const sectionMap = {
+            '1': 'dashboard',
+            '2': 'words5000',
+            '3': 'tenses12',
+            
+            '4': 'arena'
+          };
+          if (sectionMap[e.key]) {
+            e.preventDefault();
+            setActiveSection(sectionMap[e.key]);
+            return;
+          }
+          if (e.code === 'Space') {
+            e.preventDefault();
+            if (activeSection === 'words5000' && wordsMode === 'flash' && fcDeck[fcIndex]) {
+              speakEnglish(fcDeck[fcIndex].word);
+            } else {
+              speakEnglish(lastSpokenText);
+            }
+          }
+        });
+      });
+    
+      /* ===== HACKS & PHRASES (new section) ===== */
+      (function () {
+        const HACKS = `Слушание|Shadowing за 10 минут|Включите 30 секунд подкаста и повторяйте вслух с задержкой в полслова, копируя ритм и интонацию. Это быстрее всего подтягивает произношение.
+Слушание|Субтитры в три прохода|Сначала без субтитров, потом с английскими, потом снова без. Русские субтитры выключите навсегда: мозг читает их и не слушает.
+Слушание|Скорость 0.75x и 1.25x|Сложный отрывок слушайте на 0.75x, лёгкий на 1.25x. Привыкнув к быстрой речи, обычная покажется медленной.
+Слушание|Короткое видео на повторе|Выберите ролик на минуту и повторяйте по 3 фразы в день.
+Речь|Разговор с самим собой|Комментируйте вслух, что делаете: I'm making tea, I'm looking for my keys. Так вы строите предложения без страха ошибки.
+Речь|Правило обходного слова|Забыли слово? Опишите его: it's the thing you use to open a bottle. Беглость важнее точности, а носители так делают постоянно.
+Речь|Голосовые себе|Раз в день записывайте 1 минуту на тему дня и сравнивайте с записью недельной давности. Прогресс слышно ушами.
+Речь|Заполнители вместо пауз|Выучите well, actually, you know, let me think, to be honest. Они дают 2 секунды на мысль и звучат естественно.
+Слова|Интервальные повторения|Повторяйте слово через 1, 3, 7, 14 и 30 дней. Именно такой график держит слово в памяти, а не зубрёжка за один присест.
+Слова|Слова блоками (collocations)|Учите не make, а make a decision, make progress, make sense. Так вы сразу знаете, с чем слово дружит.
+Слова|Свои примеры|К каждому новому слову придумайте предложение про вашу жизнь. Личный контекст запоминается в разы лучше чужого.
+Слова|Метод 3 картинок|Для слова найдите 3 разных картинки и один синоним. Перевод на русский на экзамене не нужен, нужна связь с образом.
+Слова|Минимум 5 новых в день|Пять слов в день это 1800 в год. Регулярность бьёт героические рывки раз в месяц.
+Память|Правило 20 секунд после урока|Сразу после занятия закройте материал и вспомните три главные вещи. Это закрепляет урок надёжнее, чем перечитывание.
+Память|Лента стикеров дома|Подпишите предметы английскими словами: door, mirror, kettle. Вы учите, даже не выделяя время.
+Память|Сон как репетиция|Повторите 5 сложных слов перед сном. Ночью мозг укладывает свежую информацию, и утром она держится лучше.
+Письмо|Дневник из 3 предложений|Каждый вечер пишите три предложения о дне. Через месяц это 90 мини-текстов с вашими реальными словами.
+Письмо|Обратный перевод|Переведите абзац на русский, подождите день и переведите обратно на английский. Сравните с оригиналом и найдёте свои слабые места.
+Письмо|Читайте ошибки вслух|Прочитав свой текст вслух, вы поймёте на слух, где фраза звучит неестественно. Глаз ошибки пропускает, ухо ловит.
+Привычки|Смените язык телефона|Интерфейс на английском даёт сотни повторений в неделю. Привыкаете за три дня.
+Привычки|Правило 15 минут|Если нет сил, занимайтесь ровно 15 минут. Чаще всего вы продолжите, а если нет, цепочка дней всё равно не прервётся.
+Привычки|Один сериал, три раза|Смотрите любимый сериал повторно: пересмотр без напряжения даёт больше всего выученных фраз.
+Привычки|Английский на 5% жизни|Ведите список покупок, заметки и поиск на английском. Небольшая доля жизни на языке со временем перевешивает редкие марафоны.
+Грамматика|Учите шаблоны, а не правила|Запомните рамки: I've been + ing for..., If I were you, I'd.... Подставляйте слова и говорите без вспоминания теории.
+Грамматика|Ошибка недели|Выберите одну свою частую ошибку, например артикли, и неделю следите только за ней. Фокус работает лучше, чем попытка исправить всё сразу.`.split('\n').map(function (l) { const p = l.split('|'); return { cat: p[0], title: p[1], text: p[2] }; });
+        const PHR = `get over|пережить, оправиться|It took her months to get over the breakup.
+look forward to|с нетерпением ждать|I look forward to hearing from you.
+come across|случайно наткнуться|I came across an old photo yesterday.
+figure out|разобраться, понять|I can't figure out how this app works.
+put off|откладывать|Stop putting off your homework.
+run out of|закончиться|We've run out of milk.
+turn down|отклонить|She turned down the job offer.
+carry on|продолжать|Carry on, I'm listening.
+give up|сдаваться, бросать|Don't give up on your English.
+catch up with|догнать, наверстать|I need to catch up with my emails.
+break the ice|разрядить обстановку|A joke is a good way to break the ice.
+piece of cake|проще простого|The test was a piece of cake.
+under the weather|нездоровится|I'm a bit under the weather today.
+hit the books|засесть за учёбу|I have to hit the books tonight.
+once in a blue moon|очень редко|He calls me once in a blue moon.
+the last straw|последняя капля|His lateness was the last straw.
+spill the beans|выболтать секрет|Who spilled the beans about the party?
+cost an arm and a leg|стоить целое состояние|That car costs an arm and a leg.
+bite the bullet|стиснуть зубы и сделать|I'll bite the bullet and call him.
+call it a day|закончить на сегодня|Let's call it a day, I'm exhausted.`.split('\n').map(function (l) { const p = l.split('|'); return { en: p[0], ru: p[1], ex: p[2] }; });
+        const KEY = 'senpai_hacks_v1';
+        let done = {}, filter = 'Все';
+        try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { done = {}; }
+        const cats = ['Все'].concat(Array.from(new Set(HACKS.map(function (h) { return h.cat; }))), ['Фразы']);
+        const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        function render() {
+          const chips = document.getElementById('hk-chips'), grid = document.getElementById('hk-grid');
+          if (!chips || !grid) return;
+          chips.innerHTML = cats.map(function (c) { return '<button class="filter-chip' + (c === filter ? ' active' : '') + '" data-hk="' + c + '" type="button">' + c + '</button>'; }).join('');
+          let html = '';
+          if (filter !== 'Фразы') {
+            html += HACKS.map(function (h, i) { return { h: h, i: i }; }).filter(function (o) { return filter === 'Все' || o.h.cat === filter; }).map(function (o) {
+              const d = done[o.i];
+              return '<article class="hk-card' + (d ? ' done' : '') + '"><span class="hk-cat">' + esc(o.h.cat) + '</span><h3>' + esc(o.h.title) + '</h3><p>' + esc(o.h.text) + '</p><button class="btn-action ' + (d ? 'btn-learned-state' : 'btn-secondary-outline') + '" data-hkdone="' + o.i + '" type="button">' + (d ? 'Сделано ✓' : 'Попробовал (+15 XP)') + '</button></article>';
+            }).join('');
+          }
+          if (filter === 'Все' || filter === 'Фразы') {
+            html += PHR.map(function (p, i) {
+              return '<article class="hk-card"><span class="hk-cat">' + (i < 10 ? 'Phrasal verb' : 'Idiom') + '</span><div class="hk-ph"><div><h3>' + esc(p.en) + '</h3><p>' + esc(p.ru) + '</p><em>' + esc(p.ex) + '</em></div><button class="btn-audio" data-hkspeak="' + i + '" type="button">Listen</button></div></article>';
+            }).join('');
+          }
+          grid.innerHTML = html;
+          const n = Object.keys(done).length;
+          document.getElementById('hk-summary').textContent = 'Сделано: ' + n + ' / ' + HACKS.length;
+          const b = document.getElementById('nav-badge-hacks'); if (b) b.textContent = n + '/' + HACKS.length;
+        }
+        document.addEventListener('click', function (e) {
+          const c = e.target.closest('[data-hk]'), d = e.target.closest('[data-hkdone]'), s = e.target.closest('[data-hkspeak]');
+          if (c) { filter = c.getAttribute('data-hk'); render(); }
+          else if (d) {
+            const i = d.getAttribute('data-hkdone');
+            if (!done[i]) { done[i] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {} awardXp(15, 'Лайфхак освоен'); }
+            render();
+          } else if (s) { speakEnglish(PHR[+s.getAttribute('data-hkspeak')].ex); }
+        });
+        render();
+      })();
+    
+window.SENPAI = { words: FIVE_THOUSAND_WORDS, speak: speakEnglish, award: awardXp };
+
+// Кнопки «Знал» и «Не знал»
+function answerCard(knew) {
+  const item = fcDeck[fcIndex];
+  if (!item) return;
+  const box = knew ? Math.min((srs[item.id]?.box || 0) + 1, 5) : 0;
+  srs[item.id] = { box, due: Date.now() + DAYS[box] * 86400000 };
+  try { localStorage.setItem(SRS_KEY, JSON.stringify(srs)); } catch (e) {}
+  if (!knew) fcDeck.splice(fcIndex + 4, 0, item); // вернётся через 3 карточки
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  fcRevealed = false;
+  renderFlashcard();
+}
+const srsRow = document.createElement('div');
+srsRow.className = 'header-actions srs-row';
+[['Не знал', false, 'btn-danger-outline'], ['Знал', true, 'btn-primary-solid']].forEach(([label, knew, style]) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn-action ' + style;
+  button.textContent = label;
+  button.addEventListener('click', () => answerCard(knew));
+  srsRow.append(button);
+});
+document.getElementById('fc-mark-learned-btn').parentElement.before(srsRow);
+
+
+
+})();
+</script>
+<script>
+// Уроки: путь, жизни и три вида заданий
+(() => {
+  const { words, speak, award } = window.SENPAI;
+  const KEY = 'senpai_lessons', SIZE = 8;
+  let done = 0;
+  try { done = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+  const total = Math.floor(words.length / SIZE);
+  const mix = a => [...a].sort(() => Math.random() - 0.5);
+  const el = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+  const button = (cls, text, onClick) => Object.assign(el('button', cls, text), { type: 'button', onclick: onClick });
+
+  const path = el('div', 'path');
+  const screen = el('div', 'lesson');
+  screen.hidden = true;
+  document.querySelector('#section-dashboard .page-header').after(path);
+  document.body.append(screen);
+
+  function drawPath() {
+    path.replaceChildren(el('h2', '', `Твой путь: ${Math.min(done, total)} из ${total} уроков`));
+    for (let i = 0; i < total; i++) {
+      const node = button('node' + (i < done ? ' done' : i === done ? ' now' : ''), i < done ? '✓' : i + 1, () => start(i));
+      node.disabled = i > done;
+      node.setAttribute('aria-label', 'Урок ' + (i + 1));
+      node.style.marginLeft = [0, 70, 110, 70, 0, -70, -110, -70][i % 8] + 'px';
+      path.append(node);
+    }
+  }
+
+  function start(index) {
+    const set = words.slice(index * SIZE, (index + 1) * SIZE);
+    const queue = [
+      ...mix(set).map(w => ({ w, type: 'en' })),
+      ...mix(set).slice(0, 4).map(w => ({ w, type: 'ru' })),
+      ...mix(set).slice(0, 3).map(w => ({ w, type: 'write' }))
+    ];
+    const count = queue.length;
+    let right = 0, hearts = 3;
+    screen.hidden = false;
+
+    const close = () => { screen.hidden = true; drawPath(); };
+
+    function finish(win) {
+      if (win && index === done) {
+        done++;
+        try { localStorage.setItem(KEY, done); } catch (e) {}
+      }
+      if (win) award(20, 'Урок пройден');
+      screen.replaceChildren(
+        el('h2', '', win ? 'Урок пройден!' : 'Жизни закончились'),
+        el('p', '', win ? `Осталось жизней: ${hearts}. +20 XP` : 'Повтори слова и попробуй ещё раз.'),
+        button('btn-action btn-primary-solid', 'Продолжить', close));
+    }
+
+    function ask() {
+      if (!queue.length) return finish(true);
+      const task = queue[0], { w, type } = task;
+      const answer = type === 'en' ? w.ru : w.word;
+      const top = el('div', 'top');
+      const bar = el('progress', '');
+      bar.max = count; bar.value = right;
+      top.append(button('close', '✕', close), bar, el('span', 'hearts', '♥ ' + hearts));
+      const box = el('div', 'options');
+      const note = el('p', 'note');
+      let answered = false;
+
+      function check(value) {
+        if (answered) return;
+        answered = true;
+        const ok = value.trim().toLowerCase() === answer.toLowerCase();
+        queue.shift();
+        if (ok) right++;
+        else { hearts--; queue.push(task); }
+        note.textContent = ok ? 'Верно!' : 'Правильный ответ: ' + answer;
+        note.classList.add(ok ? 'good' : 'bad');
+        speak(w.word);
+        const next = button('btn-action btn-primary-solid', 'Дальше', () => hearts ? ask() : finish(false));
+        screen.append(next);
+        next.focus();
+      }
+
+      if (type === 'write') {
+        const input = el('input', 'search-input');
+        input.placeholder = 'Напиши по-английски';
+        input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(input.value); } };
+        box.append(input, button('btn-action btn-secondary-outline', 'Проверить', () => check(input.value)));
+      } else {
+        const field = type === 'en' ? 'ru' : 'word';
+        const others = mix(words.filter(x => x[field] !== answer)).slice(0, 3).map(x => x[field]);
+        mix([answer, ...others]).forEach(option => box.append(button('option', option, () => check(option))));
+      }
+      screen.replaceChildren(top, el('h2', '', type === 'en' ? w.word : w.ru), box, note);
+      box.querySelector('input')?.focus();
+    }
+    ask();
+  }
+  drawPath();
+})();
+
+</script>
+<script>
+// Арена: 60 секунд, верно ли переведено слово
+(() => {
+  const { words, award } = window.SENPAI;
+  const box = document.getElementById('arena-box');
+  const el = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+  const button = (cls, text, onClick) => Object.assign(el('button', cls, text), { type: 'button', onclick: onClick });
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  let best = 0, timer = null, answer = null;
+  try { best = Number(localStorage.getItem('senpai_arena')) || 0; } catch (e) {}
+
+  function menu(title) {
+    answer = null;
+    box.replaceChildren(el('h2', '', title), el('p', '', 'Рекорд: ' + best),
+      button('btn-action btn-primary-solid arena-start', 'Играть', play));
+  }
+
+  function play() {
+    let score = 0, combo = 0, time = 60;
+    const info = el('p', 'arena-info'), word = el('h2', ''), meaning = el('p', 'arena-ru'), row = el('div', 'arena-row');
+    const show = () => { info.textContent = `⏱ ${time}   Очки: ${score}   Комбо: ${combo}`; };
+    let truth;
+    function next() {
+      const w = pick(words);
+      truth = Math.random() < 0.5;
+      word.textContent = w.word;
+      meaning.textContent = truth ? w.ru : pick(words.filter(x => x.ru !== w.ru)).ru;
+      show();
+    }
+    answer = yes => {
+      const ok = yes === truth;
+      combo = ok ? combo + 1 : 0;
+      if (ok) score += 1 + Math.floor(combo / 5);
+      else time = Math.max(time - 3, 1);
+      box.classList.toggle('good-flash', ok);
+      box.classList.toggle('bad-flash', !ok);
+      next();
+    };
+    row.append(button('option', '← Неверно', () => answer(false)), button('option', 'Верно →', () => answer(true)));
+    box.replaceChildren(info, word, meaning, row);
+    next();
+    clearInterval(timer);
+    timer = setInterval(() => {
+      time--;
+      show();
+      if (time > 0) return;
+      clearInterval(timer);
+      box.classList.remove('good-flash', 'bad-flash');
+      const record = score > best;
+      if (record) { best = score; try { localStorage.setItem('senpai_arena', best); } catch (e) {} }
+      if (score) award(Math.min(score, 30), 'Арена пройдена');
+      menu((record ? 'Новый рекорд: ' : 'Твой счёт: ') + score);
+    }, 1000);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!answer || !document.getElementById('section-arena').classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') answer(false);
+    if (e.key === 'ArrowRight') answer(true);
+  });
+  menu('Арена: 60 секунд');
+})();
+
+</script>
+</body>
+</html>
